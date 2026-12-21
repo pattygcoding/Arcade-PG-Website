@@ -37,7 +37,7 @@
   display: block;
   margin-bottom: 4px;
   color: var(--page-accent);
-  font: 700 0.7rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 700 0.7rem 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .rubik-section-head h2 {
@@ -47,7 +47,7 @@
 
 .rubik-status {
   color: var(--page-muted);
-  font: 600 0.8rem 'Inter', sans-serif;
+  font: 600 0.8rem 'IBM Plex Sans', sans-serif;
 }
 
 .rubik-layout {
@@ -109,7 +109,7 @@ app-rubik-cube-view {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 0.64rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
