@@ -83,9 +83,6 @@ body {
   font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   color: rgb(var(--fg));
   background-color: rgb(var(--ink-950));
-  background-image:
-    radial-gradient(1100px 520px at 78% -8%, var(--glow-a), transparent 65%),
-    radial-gradient(900px 480px at 8% 108%, var(--glow-b), transparent 70%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -202,10 +199,6 @@ html[data-theme='light'] .theme-icon-sun {
   color: var(--page-muted);
   font-size: 1rem;
   line-height: 1.8;
-}
-.page-heading h1::after {
-  content: '.';
-  color: var(--page-accent);
 }
 @keyframes page-arrive {
   from {
