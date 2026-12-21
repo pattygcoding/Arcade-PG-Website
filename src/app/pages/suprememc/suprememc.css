@@ -47,7 +47,6 @@
     linear-gradient(var(--mc-grass) 0 10px, var(--mc-dirt) 10px 18px, transparent 18px) top / 100% 18px
       no-repeat,
     var(--mc-surface);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
 }
 
 .suprememc-hero__art img {
@@ -94,37 +93,27 @@
 }
 
 .suprememc-download {
-  --btn: #f16436;
-  --btn-border: var(--btn);
   display: flex;
   align-items: center;
   gap: 18px;
   padding: 16px 22px;
-  border: 2px solid var(--btn-border);
-  background: var(--btn);
-  box-shadow: 0 6px 0 color-mix(in srgb, var(--btn) 55%, #000);
-  color: #fff;
+  border: 1px solid var(--page-line);
+  background: transparent;
+  color: var(--text-color);
   text-decoration: none;
   transition:
-    transform 120ms ease,
-    box-shadow 120ms ease,
+    border-color 160ms ease,
     background-color 160ms ease;
 }
 
 .suprememc-download:hover {
-  background: color-mix(in srgb, var(--btn) 88%, #fff);
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 0 color-mix(in srgb, var(--btn) 55%, #000);
-}
-
-.suprememc-download:active {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--btn) 55%, #000);
+  border-color: var(--page-accent);
+  background: color-mix(in srgb, var(--page-accent) 10%, transparent);
+  color: var(--text-color);
 }
 
 .suprememc-page .suprememc-download:focus-visible {
-  outline-color: var(--btn);
+  outline-color: var(--page-accent);
 }
 
 .suprememc-download__logo {
@@ -163,8 +152,15 @@
 }
 
 .suprememc-download--github {
-  --btn: #24292f;
-  --btn-border: color-mix(in srgb, #24292f 70%, #fff);
+  border-color: var(--page-accent);
+  background: var(--page-accent);
+  color: rgb(var(--on-accent));
+}
+
+.suprememc-download--github:hover {
+  border-color: color-mix(in srgb, var(--page-accent) 88%, #000);
+  background: color-mix(in srgb, var(--page-accent) 88%, #000);
+  color: rgb(var(--on-accent));
 }
 
 @keyframes suprememc-arrive {
