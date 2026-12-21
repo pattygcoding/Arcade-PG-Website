@@ -364,6 +364,18 @@ button.primary:hover:not(:disabled) {
   font-variant-numeric: tabular-nums;
 }
 
+@media (pointer: coarse), (max-width: 767px) {
+  button,
+  .swatch {
+    min-height: 44px;
+  }
+
+  .swatch .dot {
+    width: 18px;
+    height: 18px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   button {
     transition: none;

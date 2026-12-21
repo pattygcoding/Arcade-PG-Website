@@ -27,7 +27,7 @@ const PAGES = [
   },
   {
     route: 'alkalab',
-    title: `${t.games.alkalab.name} - ${t.meta.appName}`,
+    title: `${t.games.alkalab.name} · ${t.meta.appName}`,
     description: t.alkalab.description,
     image: ogImage('alkalab'),
     alt: t.alkalab.title,
@@ -35,7 +35,7 @@ const PAGES = [
   },
   {
     route: 'chess',
-    title: `${t.games.chess.name} - ${t.meta.appName}`,
+    title: `${t.games.chess.name} · ${t.meta.appName}`,
     description: t.chess.description,
     image: ogImage('chess'),
     alt: t.chess.title,
@@ -43,7 +43,7 @@ const PAGES = [
   },
   {
     route: 'rubik',
-    title: `${t.games.rubik.name} - ${t.meta.appName}`,
+    title: `${t.games.rubik.name} · ${t.meta.appName}`,
     description: t.rubik.description,
     image: ogImage('rubik'),
     alt: t.rubik.title,
@@ -51,7 +51,7 @@ const PAGES = [
   },
   {
     route: 'rustcraft',
-    title: `${t.games.rustcraft.name} - ${t.meta.appName}`,
+    title: `${t.games.rustcraft.name} · ${t.meta.appName}`,
     description: t.rustcraft.description,
     image: ogImage('rustcraft'),
     alt: t.rustcraft.title,
@@ -59,7 +59,7 @@ const PAGES = [
   },
   {
     route: 'snake',
-    title: `${t.games.snake.name} - ${t.meta.appName}`,
+    title: `${t.games.snake.name} · ${t.meta.appName}`,
     description: t.snake.description,
     image: ogImage('snake'),
     alt: t.snake.title,
@@ -67,7 +67,7 @@ const PAGES = [
   },
   {
     route: 'reclaim',
-    title: `${t.games.reclaim.name} - ${t.meta.appName}`,
+    title: `${t.games.reclaim.name} · ${t.meta.appName}`,
     description: t.reclaim.description,
     image: ogImage('reclaim'),
     alt: t.reclaim.title,
@@ -75,7 +75,7 @@ const PAGES = [
   },
   {
     route: 'suprememc',
-    title: `${t.games.suprememc.name} - ${t.meta.appName}`,
+    title: `${t.games.suprememc.name} · ${t.meta.appName}`,
     description: t.suprememc.description,
     image: ogImage('suprememc'),
     alt: t.suprememc.title,
