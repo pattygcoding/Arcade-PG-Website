@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 // Design tokens mirrored from patrickgoodwin.dev / Neo-Connect-Four-Language-Tree:
-// a navy canvas, a mint accent, Inter for text and JetBrains Mono for technical
+// a navy canvas, a mint accent, IBM Plex Sans for text and IBM Plex Mono for technical
 // labels.  Every colour reads a CSS variable (defined in src/styles.css) so a
 // single `data-theme` attribute flips the whole palette.
 module.exports = {
@@ -39,8 +39,8 @@ module.exports = {
         line: 'rgb(var(--line) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['IBM Plex Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },

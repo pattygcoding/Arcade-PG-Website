@@ -90,7 +90,7 @@
   border: 1px solid rgb(var(--accent) / 0.65);
   background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--accent) / 0.8));
   color: rgb(var(--on-accent));
-  font: 700 0.82rem 'Inter', sans-serif;
+  font: 700 0.82rem 'IBM Plex Sans', sans-serif;
   cursor: pointer;
   box-shadow: 0 6px 18px rgb(var(--ink-950) / 0.45);
   transition:

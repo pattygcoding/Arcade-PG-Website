@@ -1,7 +1,7 @@
 /* Alkalab - a powder-sand chemistry lab embedded in the arcade.
    Ported from the portfolio's Alkalab.css: colours pull from this site's
    token aliases (so the workbench follows the light/dark theme) and the fonts
-   now follow this site (Inter + JetBrains Mono). */
+   now follow this site (IBM Plex Sans + IBM Plex Mono). */
 
 :host {
   display: block;
@@ -53,7 +53,7 @@
   display: block;
   margin-bottom: 4px;
   color: var(--page-accent);
-  font: 700 0.7rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 700 0.7rem 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .alkalab-section-head h2 {
@@ -63,7 +63,7 @@
 
 .alkalab-status {
   color: var(--page-muted);
-  font: 600 0.8rem 'Inter', sans-serif;
+  font: 600 0.8rem 'IBM Plex Sans', sans-serif;
 }
 
 .alkalab-lab {
@@ -90,7 +90,7 @@
   border-bottom: 1px solid var(--alkalab-divider);
   background: var(--alkalab-chrome);
   color: var(--alkalab-muted);
-  font: 0.72rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 0.72rem 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .alkalab-hud b {
@@ -157,7 +157,7 @@
 
 .alkalab-field label {
   color: var(--alkalab-muted);
-  font: 700 0.68rem 'Inter', sans-serif;
+  font: 700 0.68rem 'IBM Plex Sans', sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -165,7 +165,7 @@
 .alkalab-field output {
   min-width: 1.5rem;
   color: inherit;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
   text-align: right;
 }
 
@@ -176,7 +176,7 @@
   border-radius: 3px;
   background: var(--alkalab-panel);
   color: inherit;
-  font: 0.78rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 0.78rem 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .alkalab-field input[type='range'] {
@@ -197,7 +197,7 @@
   border-radius: 3px;
   background: transparent;
   color: inherit;
-  font: 700 0.75rem 'Inter', sans-serif;
+  font: 700 0.75rem 'IBM Plex Sans', sans-serif;
 }
 
 .alkalab-buttons button:hover:not(:disabled) {
@@ -237,7 +237,7 @@
 .alkalab-panel h2 {
   margin: 0 0 10px;
   color: var(--alkalab-muted);
-  font: 700 0.72rem 'Inter', sans-serif;
+  font: 700 0.72rem 'IBM Plex Sans', sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -245,7 +245,7 @@
 .alkalab-selected {
   margin: -4px 0 10px;
   color: var(--alkalab-accent);
-  font: 0.72rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 0.72rem 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .alkalab-presets {
@@ -260,7 +260,7 @@
   border-radius: 3px;
   background: transparent;
   color: inherit;
-  font: 700 0.72rem 'Inter', sans-serif;
+  font: 700 0.72rem 'IBM Plex Sans', sans-serif;
 }
 
 .alkalab-presets button:hover {
@@ -283,7 +283,7 @@
   border-radius: 3px;
   background: transparent;
   color: inherit;
-  font: 0.75rem 'Inter', sans-serif;
+  font: 0.75rem 'IBM Plex Sans', sans-serif;
   text-align: left;
 }
 
@@ -314,7 +314,7 @@
 .alkalab-formula {
   margin-left: auto;
   color: var(--alkalab-muted);
-  font: 0.66rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 0.66rem 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .alkalab-element.is-selected .alkalab-formula {
@@ -329,7 +329,7 @@
   margin: 0;
   padding: 0;
   overflow: auto;
-  font: 0.72rem/1.45 'JetBrains Mono', ui-monospace, monospace;
+  font: 0.72rem/1.45 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .alkalab-log li {
