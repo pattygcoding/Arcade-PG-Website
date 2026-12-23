@@ -39,26 +39,32 @@
     "titleHighlight": "Arcade",
     "tagline": "A collection of the games, tools and experiments I build - and whatever else seems worth keeping.",
     "selectLabel": "Browse the collection",
-    "play": "Open"
+    "play": "Open",
+    "cabinets": "cabinets",
+    "featuredLabel": "Featured cabinet",
+    "browser": "Runs in the browser",
+    "noInstall": "No install",
+    "allCabinets": "All cabinets",
+    "indexNote": "Games, tools and experiments"
   },
   "games": {
     "alkalab": {
       "name": "Alkalab",
       "kind": "Chemistry sandbox",
       "summary": "Paint forty reactive materials onto a powder-sand grid, then watch them burn, dissolve, flow and explode.",
-      "stack": "Nim \u2192 WebAssembly"
+      "stack": "Nim → WebAssembly"
     },
     "chess": {
       "name": "Chess",
       "kind": "Chess engine",
       "summary": "Play a bitboard engine that searches alpha-beta with a transposition table and quiescence, and check its move generator against the perft counts.",
-      "stack": "Rust \u2192 WebAssembly"
+      "stack": "Rust → WebAssembly"
     },
     "snake": {
       "name": "Snake",
       "kind": "Arcade game",
       "summary": "The classic snake game: collect food, grow, and keep clear of the walls and your own trail.",
-      "stack": "Rust \u2192 WebAssembly"
+      "stack": "Rust → WebAssembly"
     },
     "suprememc": {
       "name": "SupremeMC",
@@ -70,7 +76,7 @@
       "name": "Rubik's Cube Solver",
       "kind": "Puzzle solver",
       "summary": "Paint a scramble in 3D or on the unfolded net, then watch a Kociemba style two-phase search find the moves.",
-      "stack": "Rust \u2192 WebAssembly"
+      "stack": "Rust → WebAssembly"
     },
     "rustcraft": {
       "name": "Rustcraft",
@@ -82,7 +88,7 @@
       "name": "Reclaim 4160",
       "kind": "Arcade game",
       "summary": "A side-scrolling grocery run: collect the toilet paper and reach the checkout while dodging germs. A failed college game project, rebuilt from scratch as a modern C++ engine.",
-      "stack": "C++ \u2192 WebAssembly"
+      "stack": "C++ → WebAssembly"
     }
   },
   "chess": {
@@ -97,8 +103,8 @@
     "black": "Black",
     "your_move": "Your move.",
     "in_check": "You are in check.",
-    "thinking_white": "White is thinking\u2026",
-    "thinking_black": "Black is thinking\u2026",
+    "thinking_white": "White is thinking…",
+    "thinking_black": "Black is thinking…",
     "played": "{{side}} played {{move}}, depth {{depth}}, {{score}}.",
     "pv": "Principal variation: {{line}}",
     "pv_idle": "The engine reports its depth, score, node count and speed after every move.",
@@ -150,8 +156,8 @@
       "counted": "Counted",
       "time": "Time",
       "idle": "Count the first five depths here, in this tab.",
-      "run": "Run perft 1\u20135",
-      "running": "Counting\u2026",
+      "run": "Run perft 1–5",
+      "running": "Counting…",
       "note": "Perft counts the leaves of the move tree. These are the published counts for the starting position, measured in this browser."
     },
     "result": {
@@ -162,7 +168,7 @@
       "material": "Draw: not enough material left to mate."
     },
     "status": {
-      "loading": "Loading the engine\u2026",
+      "loading": "Loading the engine…",
       "failed": "The engine failed to load",
       "illegal": "That move cannot be played"
     }
@@ -202,7 +208,7 @@
       "loading": "Loading game...",
       "ready": "Ready to play"
     },
-    "hint": "Click the game to focus \u00b7 A/D move \u00b7 Space jump \u00b7 Esc pause",
+    "hint": "Click the game to focus · A/D move · Space jump · Esc pause",
     "controls": {
       "group": "Reclaim 4160 touch controls",
       "left": "Move left",
@@ -219,7 +225,7 @@
     "section_label": "Chemistry sandbox",
     "lab_title": "Reaction Chamber",
     "aria_label": "Alkalab sandbox. Drag to paint, right-click to erase, Space to pause, S to step, C to clear, Ctrl+Z to undo, X for the boom tool.",
-    "hint": "Drag to paint \u00b7 right-click to erase \u00b7 Space pause \u00b7 S step \u00b7 C clear \u00b7 Ctrl+Z undo \u00b7 X boom tool",
+    "hint": "Drag to paint · right-click to erase · Space pause · S step · C clear · Ctrl+Z undo · X boom tool",
     "status": {
       "loading": "Loading lab...",
       "ready": "Ready",
@@ -313,7 +319,12 @@
       "mobs": {
         "title": "Creatures",
         "text": "New hostile and passive mobs that bring fresh threats and wildlife to the world.",
-        "examples": ["Fire Creeper", "Snow Creeper", "Ender Spider", "Grizzly Bear"]
+        "examples": [
+          "Fire Creeper",
+          "Snow Creeper",
+          "Ender Spider",
+          "Grizzly Bear"
+        ]
       },
       "worlds": {
         "title": "Dimensions & Biomes",
@@ -340,12 +351,19 @@
       "explosives": {
         "title": "Explosives",
         "text": "Specialty TNT variants that do more than just blow things up.",
-        "examples": ["Fire TNT", "Snow TNT", "Shelter TNT"]
+        "examples": [
+          "Fire TNT",
+          "Snow TNT",
+          "Shelter TNT"
+        ]
       },
       "magic": {
         "title": "Enchantments & Potions",
         "text": "New enchantments and brewable potions that add depth to combat, mining, and exploration.",
-        "examples": ["18 Enchantments", "13 Potions"]
+        "examples": [
+          "18 Enchantments",
+          "13 Potions"
+        ]
       }
     },
     "build": {
@@ -359,7 +377,7 @@
           "text": "SupremeMC is born, introducing its first custom ores, tools, and armor."
         },
         {
-          "version": "1.19.3 \u2013 1.20.2",
+          "version": "1.19.3 – 1.20.2",
           "text": "Ported forward on Forge as the mod grows into a large content pack with new mobs, dimensions, and structures."
         },
         {
