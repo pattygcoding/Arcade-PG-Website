@@ -76,6 +76,10 @@ const GAME_CARDS: readonly GameCard[] = [
   },
 ];
 
+const FEATURED_ROUTE = '/rustcraft';
+// Real Rustcraft gameplay capture, already shipped with the site for project previews.
+const FEATURED_PREVIEW = 'assets/images/rustcraft/world.png';
+
 @Component({
   selector: 'app-home',
   imports: [RouterLink],
@@ -86,5 +90,7 @@ const GAME_CARDS: readonly GameCard[] = [
 export class Home {
   protected readonly t = strings;
   protected readonly games = GAME_CARDS;
+  protected readonly featured = GAME_CARDS.find(({ route }) => route === FEATURED_ROUTE)!;
+  protected readonly featuredPreview = FEATURED_PREVIEW;
+  protected readonly cabinetCount = GAME_CARDS.length.toString().padStart(2, '0');
 }
-
