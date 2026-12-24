@@ -80,7 +80,7 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Geologica', ui-sans-serif, system-ui, sans-serif;
   color: rgb(var(--fg));
   background-color: rgb(var(--ink-950));
   background-attachment: fixed;
@@ -98,7 +98,7 @@ html[data-theme='light'] .theme-icon-sun {
 
 /* Small uppercase mono label, as on the portfolio ("PG / ENGINEERING & PRODUCT"). */
 .micro {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: 'Spline Sans Mono', ui-monospace, monospace;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-size: 11px;
@@ -159,7 +159,7 @@ html[data-theme='light'] .theme-icon-sun {
 }
 .page-eyebrow > :last-child:not(:first-child) {
   color: var(--page-muted);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: 'Spline Sans Mono', ui-monospace, monospace;
 }
 .page-eyebrow a {
   display: inline-flex;

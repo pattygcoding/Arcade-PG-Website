@@ -51,7 +51,7 @@
   display: block;
   margin-bottom: 4px;
   color: var(--page-accent);
-  font: 700 0.7rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 700 0.7rem 'Spline Sans Mono', ui-monospace, monospace;
 }
 
 .chess-section-head h2 {
@@ -61,7 +61,7 @@
 
 .chess-status-line {
   color: var(--page-muted);
-  font: 600 0.82rem 'IBM Plex Sans', sans-serif;
+  font: 600 0.82rem 'Geologica', sans-serif;
   text-align: right;
 }
 
@@ -220,7 +220,7 @@
   position: absolute;
   left: 0.25em;
   bottom: 0.12em;
-  font: 700 clamp(0.6rem, 0.17em, 1rem) 'IBM Plex Mono', ui-monospace, monospace;
+  font: 700 clamp(0.6rem, 0.17em, 1rem) 'Spline Sans Mono', ui-monospace, monospace;
   line-height: 1;
   pointer-events: none;
 }
@@ -320,13 +320,13 @@
 
 .chess-controls label {
   color: var(--page-muted);
-  font: 700 0.7rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 700 0.7rem 'Spline Sans Mono', ui-monospace, monospace;
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
 
 .chess-controls select {
-  font: 600 0.85rem 'IBM Plex Sans', sans-serif;
+  font: 600 0.85rem 'Geologica', sans-serif;
   color: var(--text-color);
   background: var(--bg-color);
   border: 1px solid var(--page-line);
@@ -362,7 +362,7 @@
 .chess-stats dt {
   margin-bottom: 3px;
   color: var(--page-muted);
-  font: 700 0.66rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 700 0.66rem 'Spline Sans Mono', ui-monospace, monospace;
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
@@ -370,7 +370,7 @@
 .chess-stats dd {
   margin: 0;
   color: var(--text-color-2);
-  font: 600 1rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 600 1rem 'Spline Sans Mono', ui-monospace, monospace;
 }
 
 .chess-moves {
@@ -379,7 +379,7 @@
   list-style: none;
   max-height: 16rem;
   overflow-y: auto;
-  font: 500 0.82rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 500 0.82rem 'Spline Sans Mono', ui-monospace, monospace;
 }
 
 .chess-moves li {
@@ -405,7 +405,7 @@
 .chess-perft {
   width: 100%;
   border-collapse: collapse;
-  font: 500 0.76rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 500 0.76rem 'Spline Sans Mono', ui-monospace, monospace;
 }
 
 .chess-perft th,

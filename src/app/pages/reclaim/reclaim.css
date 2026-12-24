@@ -25,7 +25,7 @@
   display: block;
   margin-bottom: 0.25rem;
   color: var(--reclaim-brand);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Geologica', sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -52,7 +52,7 @@
   display: flex;
   align-items: center;
   color: var(--text-color);
-  font: 600 0.8rem 'IBM Plex Sans', sans-serif;
+  font: 600 0.8rem 'Geologica', sans-serif;
 }
 
 .reclaim-frame {
@@ -75,7 +75,7 @@
 .reclaim-hint {
   margin: 0.7rem 0 0;
   color: var(--reclaim-page-muted);
-  font: 500 0.82rem 'IBM Plex Sans', sans-serif;
+  font: 500 0.82rem 'Geologica', sans-serif;
   text-align: center;
 }
 

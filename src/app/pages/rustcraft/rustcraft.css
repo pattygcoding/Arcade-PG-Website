@@ -11,7 +11,7 @@
   display: block;
   margin-bottom: 0.4rem;
   color: var(--page-accent);
-  font: 700 0.72rem 'IBM Plex Sans', sans-serif;
+  font: 700 0.72rem 'Geologica', sans-serif;
   text-transform: uppercase;
 }
 
@@ -121,7 +121,7 @@
 .rustcraft-carousel__status {
   margin: 0;
   color: var(--page-muted);
-  font: 0.78rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 0.78rem 'Spline Sans Mono', ui-monospace, monospace;
   text-align: center;
 }
 
@@ -223,7 +223,7 @@
   padding: 4px 8px;
   border: 1px solid color-mix(in srgb, var(--page-accent) 55%, var(--page-line));
   color: var(--text-color);
-  font: 0.72rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 0.72rem 'Spline Sans Mono', ui-monospace, monospace;
 }
 
 @media (max-width: 767px) {
