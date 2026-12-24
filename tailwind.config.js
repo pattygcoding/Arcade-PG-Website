@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 // Design tokens mirrored from patrickgoodwin.dev / Neo-Connect-Four-Language-Tree:
-// a navy canvas, a mint accent, Geologica for text and Spline Sans Mono for technical
+// a navy canvas, a mint accent, Geologica for text and Geologica for all text (mono is reserved for real code output)
 // labels.  Every colour reads a CSS variable (defined in src/styles.css) so a
 // single `data-theme` attribute flips the whole palette.
 module.exports = {
@@ -40,7 +40,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['Geologica', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"Spline Sans Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
     },
   },

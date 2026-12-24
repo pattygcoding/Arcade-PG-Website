@@ -1,5 +1,5 @@
 /* Snake page, ported from the portfolio's Snake.css.  Fonts now follow this
-   site (Geologica + Spline Sans Mono); colours come from the shared token aliases. */
+   site (Geologica for all text (mono only for code)); colours come from the shared token aliases. */
 
 :host {
   display: block;

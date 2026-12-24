@@ -98,9 +98,7 @@ html[data-theme='light'] .theme-icon-sun {
 
 /* Small uppercase mono label, as on the portfolio ("PG / ENGINEERING & PRODUCT"). */
 .micro {
-  font-family: 'Spline Sans Mono', ui-monospace, monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  font-family: var(--font-sans);
   font-size: 11px;
   line-height: 1.4;
 }
@@ -159,7 +157,7 @@ html[data-theme='light'] .theme-icon-sun {
 }
 .page-eyebrow > :last-child:not(:first-child) {
   color: var(--page-muted);
-  font-family: 'Spline Sans Mono', ui-monospace, monospace;
+  font-family: var(--font-sans);
 }
 .page-eyebrow a {
   display: inline-flex;

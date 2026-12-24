@@ -1,7 +1,7 @@
 /* Alkalab - a powder-sand chemistry lab embedded in the arcade.
    Ported from the portfolio's Alkalab.css: colours pull from this site's
    token aliases (so the workbench follows the light/dark theme) and the fonts
-   now follow this site (Geologica + Spline Sans Mono). */
+   now follow this site (Geologica for all text (mono only for code)). */
 
 :host {
   display: block;
@@ -53,7 +53,7 @@
   display: block;
   margin-bottom: 4px;
   color: var(--page-accent);
-  font: 700 0.7rem 'Spline Sans Mono', ui-monospace, monospace;
+  font: 700 0.7rem var(--font-sans);
 }
 
 .alkalab-section-head h2 {
@@ -90,7 +90,7 @@
   border-bottom: 1px solid var(--alkalab-divider);
   background: var(--alkalab-chrome);
   color: var(--alkalab-muted);
-  font: 0.72rem 'Spline Sans Mono', ui-monospace, monospace;
+  font: 0.72rem var(--font-sans);
 }
 
 .alkalab-hud b {
@@ -164,7 +164,7 @@
 .alkalab-field output {
   min-width: 1.5rem;
   color: inherit;
-  font-family: 'Spline Sans Mono', ui-monospace, monospace;
+  font-family: var(--font-sans);
   text-align: right;
 }
 
@@ -175,7 +175,7 @@
   border-radius: 3px;
   background: var(--alkalab-panel);
   color: inherit;
-  font: 0.78rem 'Spline Sans Mono', ui-monospace, monospace;
+  font: 0.78rem var(--font-sans);
 }
 
 .alkalab-field input[type='range'] {
@@ -244,7 +244,7 @@
 .alkalab-selected {
   margin: -4px 0 10px;
   color: var(--alkalab-accent);
-  font: 0.72rem 'Spline Sans Mono', ui-monospace, monospace;
+  font: 0.72rem var(--font-sans);
 }
 
 .alkalab-presets {
@@ -313,7 +313,7 @@
 .alkalab-formula {
   margin-left: auto;
   color: var(--alkalab-muted);
-  font: 0.66rem 'Spline Sans Mono', ui-monospace, monospace;
+  font: 0.66rem var(--font-sans);
 }
 
 .alkalab-element.is-selected .alkalab-formula {
@@ -328,7 +328,7 @@
   margin: 0;
   padding: 0;
   overflow: auto;
-  font: 0.72rem/1.45 'Spline Sans Mono', ui-monospace, monospace;
+  font: 0.72rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .alkalab-log li {
