@@ -1,5 +1,5 @@
 /* Snake page, ported from the portfolio's Snake.css.  Fonts now follow this
-   site (IBM Plex Sans + IBM Plex Mono); colours come from the shared token aliases. */
+   site (Geologica + Spline Sans Mono); colours come from the shared token aliases. */
 
 :host {
   display: block;
@@ -25,7 +25,7 @@
   display: block;
   margin-bottom: 0.25rem;
   color: var(--snake-brand);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Geologica', sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -53,7 +53,7 @@
   display: flex;
   align-items: center;
   color: var(--text-color);
-  font: 600 0.8rem 'IBM Plex Sans', sans-serif;
+  font: 600 0.8rem 'Geologica', sans-serif;
 }
 
 .snake-canvas-frame {

@@ -1,6 +1,6 @@
-/* Header navigation.  Same IBM Plex Mono micro-label voice as the brand. */
+/* Header navigation.  Same Spline Sans Mono micro-label voice as the brand. */
 .nav-link {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: 'Spline Sans Mono', ui-monospace, monospace;
   font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -18,7 +18,7 @@
    hover wash reads the foreground colour, so it lifts on navy and sinks on white. */
 .menu-link {
   display: block;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: 'Spline Sans Mono', ui-monospace, monospace;
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;

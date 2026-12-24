@@ -1,5 +1,5 @@
 /* SupremeMC page, ported from the portfolio's SupremeMC.css.  Fonts now follow
-   this site (IBM Plex Sans + IBM Plex Mono); colours come from the shared token
+   this site (Geologica + Spline Sans Mono); colours come from the shared token
    aliases plus the portfolio's --page-* set. */
 
 :host {
@@ -17,7 +17,7 @@
   display: block;
   margin-bottom: 0.4rem;
   color: var(--page-accent);
-  font: 700 0.72rem 'IBM Plex Sans', sans-serif;
+  font: 700 0.72rem 'Geologica', sans-serif;
   text-transform: uppercase;
 }
 
@@ -82,14 +82,14 @@
 
 .suprememc-stats dt {
   color: var(--page-muted);
-  font: 0.72rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 0.72rem 'Spline Sans Mono', ui-monospace, monospace;
   text-transform: uppercase;
 }
 
 .suprememc-stats dd {
   margin: 0;
   color: var(--text-color);
-  font: 700 clamp(1.5rem, 2.4vw, 2rem) 'IBM Plex Sans', sans-serif;
+  font: 700 clamp(1.5rem, 2.4vw, 2rem) 'Geologica', sans-serif;
 }
 
 .suprememc-download {
@@ -130,7 +130,7 @@
 }
 
 .suprememc-download__copy strong {
-  font: 700 1.2rem 'IBM Plex Sans', sans-serif;
+  font: 700 1.2rem 'Geologica', sans-serif;
 }
 
 .suprememc-download__copy span {
@@ -245,7 +245,7 @@
   padding: 4px 8px;
   border: 1px solid var(--page-line);
   color: var(--text-color);
-  font: 0.72rem 'IBM Plex Mono', ui-monospace, monospace;
+  font: 0.72rem 'Spline Sans Mono', ui-monospace, monospace;
 }
 
 .suprememc-tags--stack li {
@@ -287,7 +287,7 @@
 
 .suprememc-timeline__version {
   color: var(--text-color);
-  font: 700 1rem 'IBM Plex Sans', sans-serif;
+  font: 700 1rem 'Geologica', sans-serif;
 }
 
 .suprememc-timeline p {
