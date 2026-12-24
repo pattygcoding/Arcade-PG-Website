@@ -93,6 +93,77 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Dark-theme starfield/galaxy backdrop behind the whole page.  Page drawings
+   sit above it (app-root is a positioned layer). */
+html[data-theme='dark'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 6% 12%, rgba(232, 236, 234, 0.55) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 14% 34%, rgba(232, 236, 234, 0.35) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 22% 8%, rgba(141, 235, 196, 0.45) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 29% 22%, rgba(232, 236, 234, 0.4) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 37% 6%, rgba(232, 236, 234, 0.3) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 44% 30%, rgba(232, 236, 234, 0.28) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 52% 14%, rgba(232, 236, 234, 0.5) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 61% 4%, rgba(232, 236, 234, 0.3) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 69% 26%, rgba(232, 236, 234, 0.42) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 78% 10%, rgba(105, 140, 200, 0.6) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 86% 32%, rgba(232, 236, 234, 0.38) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 93% 16%, rgba(232, 236, 234, 0.45) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 9% 58%, rgba(232, 236, 234, 0.3) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 19% 72%, rgba(232, 236, 234, 0.32) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 88% 64%, rgba(232, 236, 234, 0.32) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 96% 78%, rgba(141, 235, 196, 0.35) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 31% 88%, rgba(232, 236, 234, 0.25) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 72% 92%, rgba(232, 236, 234, 0.3) 50%, transparent 51%),
+    radial-gradient(56% 46% at 6% -16%, rgba(141, 235, 196, 0.15), transparent 70%),
+    radial-gradient(46% 40% at 98% 6%, rgba(105, 140, 200, 0.19), transparent 70%),
+    radial-gradient(52% 44% at 50% 118%, rgba(105, 140, 200, 0.09), transparent 70%);
+}
+html[data-theme='dark'] body:has(main.suprememc-page)::before {
+  background-image:
+    radial-gradient(1.5px 1.5px at 3% 12%, rgba(236, 240, 248, 0.5) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 7% 38%, rgba(236, 240, 248, 0.32) 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 11% 66%, rgba(236, 240, 248, 0.42) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 5% 86%, rgba(236, 240, 248, 0.3) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 17% 26%, rgba(236, 240, 248, 0.28) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 22% 8%, rgba(236, 240, 248, 0.55) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 26% 54%, rgba(236, 240, 248, 0.26) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 31% 78%, rgba(236, 240, 248, 0.38) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 36% 16%, rgba(236, 240, 248, 0.34) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 41% 44%, rgba(236, 240, 248, 0.3) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 46% 70%, rgba(236, 240, 248, 0.42) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 51% 24%, rgba(236, 240, 248, 0.4) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 57% 90%, rgba(236, 240, 248, 0.3) 50%, transparent 51%),
+    radial-gradient(1.9px 1.9px at 61% 12%, rgba(236, 240, 248, 0.65) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 66% 38%, rgba(236, 240, 248, 0.35) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 71% 60%, rgba(236, 240, 248, 0.5) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 76% 16%, rgba(236, 240, 248, 0.55) 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 81% 78%, rgba(236, 240, 248, 0.45) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 86% 34%, rgba(236, 240, 248, 0.32) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 91% 8%, rgba(236, 240, 248, 0.5) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 95% 52%, rgba(236, 240, 248, 0.36) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 89% 66%, rgba(236, 240, 248, 0.5) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 93% 86%, rgba(236, 240, 248, 0.28) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 68% 96%, rgba(236, 240, 248, 0.3) 50%, transparent 51%),
+    radial-gradient(46% 44% at 75% 20%, rgba(128, 86, 230, 0.34) 0%, rgba(74, 88, 222, 0.16) 44%, transparent 72%),
+    radial-gradient(40% 38% at 62% 58%, rgba(48, 84, 214, 0.16) 0%, transparent 70%),
+    radial-gradient(38% 34% at 4% 0%, rgba(141, 235, 196, 0.07) 0%, transparent 70%);
+}
+app-root {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+app-root > div > header {
+  position: relative;
+  z-index: 3;
+}
+
 /* The toggle shows the mode it switches to: sun while dark, moon while light. */
 html[data-theme='dark'] .theme-icon-moon {
   display: none;

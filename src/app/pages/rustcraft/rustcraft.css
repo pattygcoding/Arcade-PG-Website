@@ -1,6 +1,4 @@
-/* Rustcraft page.  Shares the ported page shell (`portfolio-shell`, `page-heading`)
-   from src/styles.css and adds a screenshot carousel plus feature/build blocks in
-   the same navy-and-mint voice as the SupremeMC showcase. */
+/* Rustcraft page - round 2 "showcase poster": text rail + dominant stage. */
 
 :host {
   display: block;
@@ -8,39 +6,139 @@
 }
 
 .rustcraft-page.portfolio-shell {
-  padding-top: 36px;
+  --rc-line: color-mix(in srgb, var(--text-color) 13%, transparent);
+  --rc-line-strong: color-mix(in srgb, var(--text-color) 23%, transparent);
+  width: min(1352px, calc(100% - 88px));
+  padding: 24px 0 104px;
 }
 
-.rustcraft-page .page-heading {
-  padding-bottom: 24px;
+/* ---------------------------------------------------------------- masthead -- */
+
+.rustcraft-page .page-eyebrow {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rc-line);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
 }
 
-.rustcraft-page .page-heading h1 {
-  margin: 20px 0 16px;
-  font-size: clamp(2.75rem, 4.4vw, 3.6rem);
+.rustcraft-page .page-eyebrow > :first-child {
+  letter-spacing: 0.01em;
+}
+
+.rustcraft-page .page-eyebrow > :last-child:not(:first-child) {
+  letter-spacing: 0.06em;
+}
+
+.rc-hero {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  align-items: start;
+  margin-top: 34px;
+}
+
+.rc-rail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-right: 52px;
+  border-right: 1px solid var(--rc-line);
+}
+
+.rustcraft-page .rc-rail h1 {
+  margin: 0 0 20px;
+  max-width: none;
+  color: var(--text-color);
+  font-size: clamp(3.3rem, 4.75vw, 4.25rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.rustcraft-page .rc-rail > p {
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 1rem;
+  line-height: 1.72;
+  max-width: 40ch;
+}
+
+.rc-rail app-repo-button {
+  display: block;
+  margin-top: 30px;
+}
+
+.rc-rail ::ng-deep .repo-button {
+  width: 100%;
+  margin-top: 0;
+  padding: 12px 18px 12px 12px;
+  gap: 14px;
+  border-radius: 2px;
+  transform: none;
+}
+
+.rc-rail ::ng-deep .repo-button:hover,
+.rc-rail ::ng-deep .repo-button:focus-visible {
+  transform: none;
+}
+
+.rc-rail ::ng-deep .repo-button__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  font-size: 1.25rem;
+}
+
+.rc-rail ::ng-deep .repo-button__label {
+  font-size: 1rem;
+}
+
+.rc-rail ::ng-deep .repo-button__arrow {
+  margin-left: auto;
+  font-size: 1.2rem;
+  transition: transform 160ms ease;
+}
+
+.rc-rail ::ng-deep .repo-button:hover .repo-button__arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ------------------------------------------------------------ gallery stage -- */
+
+.rc-hero > .rustcraft-section {
+  min-width: 0;
+  padding: 0 0 0 52px;
+}
+
+.rustcraft-section {
+  padding-top: clamp(56px, 5.4vw, 84px);
+}
+
+.rustcraft-section + .rustcraft-section {
+  padding-top: clamp(56px, 5.4vw, 84px);
 }
 
 .rustcraft-label {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 10px;
   color: var(--page-accent-text);
-  font: 700 0.78rem 'Geologica', sans-serif;
+  font: 700 0.72rem 'Geologica', sans-serif;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .rustcraft-page h2 {
   margin: 0;
   color: var(--text-color);
-  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
-  line-height: 1.2;
-}
-
-.rustcraft-section {
-  padding: clamp(28px, 3vw, 40px) 0 0;
+  font-size: clamp(2rem, 2.9vw, 2.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
 }
 
 .rustcraft-section__head {
-  margin-bottom: 18px;
+  display: block;
+  margin: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rc-line);
 }
 
 .rustcraft-section__head > p {
@@ -50,12 +148,10 @@
   line-height: 1.8;
 }
 
-/* ---------------------------------------------------------------- carousel -- */
-
 .rustcraft-carousel {
   position: relative;
-  border: 1px solid var(--page-line);
-  background: var(--page-surface);
+  border: 0;
+  background: transparent;
 }
 
 .rustcraft-carousel:focus-visible {
@@ -95,25 +191,89 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: var(--console);
+  border: 1px solid var(--rc-line-strong);
 }
 
-.rustcraft-slide__caption {
-  flex: 1;
-  margin: 0;
-  padding: 14px 18px;
-  border-top: 1px solid var(--page-line);
-  color: var(--page-muted);
-  font-size: 1rem;
-  line-height: 1.65;
-}
-
-/* One control bar: prev, status, dots, next. */
 .rustcraft-carousel__bar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 14px;
-  border-top: 1px solid var(--page-line);
+  gap: 26px;
+  padding: 16px 0 0;
+  border-top: 0;
+}
+
+.rustcraft-carousel__dots {
+  order: 1;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rustcraft-dot {
+  display: block;
+  width: 106px;
+  height: 60px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--console);
+  outline: 1px solid var(--rc-line-strong);
+  cursor: pointer;
+}
+
+.rustcraft-dot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  filter: grayscale(0.4);
+  transition:
+    opacity 180ms ease,
+    filter 180ms ease;
+}
+
+.rustcraft-dot:hover img {
+  opacity: 0.82;
+}
+
+.rustcraft-dot.is-active {
+  outline: 2px solid var(--page-accent);
+  outline-offset: 2px;
+}
+
+.rustcraft-dot.is-active img {
+  opacity: 1;
+  filter: none;
+}
+
+.rc-caption {
+  order: 2;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rustcraft-carousel__status {
+  flex: none;
+  margin: 0;
+  color: var(--page-accent-text);
+  font: 700 0.7rem 'Geologica', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rc-caption__text {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 58ch;
 }
 
 .rustcraft-carousel__nav {
@@ -122,10 +282,11 @@
   flex: none;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--page-line);
-  background: var(--bg-color);
+  border: 1px solid var(--rc-line-strong);
+  border-radius: 0;
+  background: transparent;
   color: var(--text-color);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   cursor: pointer;
   transition:
     color 150ms ease,
@@ -133,148 +294,201 @@
     background-color 150ms ease;
 }
 
+.rustcraft-carousel__nav:first-of-type {
+  order: 3;
+}
+
+.rustcraft-carousel__nav:last-of-type {
+  order: 4;
+  margin-left: -1px;
+}
+
 .rustcraft-carousel__nav:hover {
+  position: relative;
+  z-index: 1;
   color: var(--page-accent);
   border-color: var(--page-accent);
+  background: color-mix(in srgb, var(--page-accent) 12%, transparent);
 }
 
-.rustcraft-carousel__status {
-  flex: 1;
-  margin: 0;
-  color: var(--page-muted);
-  font: 0.78rem var(--font-sans);
-  text-align: left;
-}
+/* --------------------------------------------------------------- features -- */
 
-.rustcraft-carousel__dots {
-  display: flex;
+.rustcraft-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* The button is a full 44px target; the visible dot is drawn inside it. */
-.rustcraft-dot {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
   border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.rustcraft-dot::after {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--page-line);
-  border-radius: 999px;
-  transition:
-    transform 150ms ease,
-    background-color 150ms ease,
-    border-color 150ms ease;
-}
-
-.rustcraft-dot:hover::after {
-  border-color: var(--page-accent);
-}
-
-.rustcraft-dot.is-active::after {
-  background: var(--page-accent);
-  border-color: var(--page-accent);
-  transform: scale(1.2);
-}
-
-/* ---------------------------------------------------------------- features -- */
-
-.rustcraft-features {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border: 1px solid var(--page-line);
-  background: var(--page-line);
+  background: none;
+  counter-reset: rc-feature;
 }
 
 .rustcraft-feature {
-  padding: 26px 24px;
-  background: var(--bg-color);
+  padding: 22px 26px 4px 0;
+  background: transparent;
+}
+
+.rustcraft-feature + .rustcraft-feature {
+  padding-left: 26px;
+  border-left: 1px solid var(--rc-line);
+}
+
+.rustcraft-feature::before {
+  counter-increment: rc-feature;
+  content: counter(rc-feature, decimal-leading-zero);
+  display: block;
+  margin-bottom: 32px;
+  color: var(--page-accent-text);
+  font: 700 0.72rem 'Geologica', sans-serif;
+  letter-spacing: 0.14em;
 }
 
 .rustcraft-feature h3 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--text-color);
-  font-size: 1.15rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .rustcraft-feature p {
   margin: 0;
   color: var(--page-muted);
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: 0.9375rem;
+  line-height: 1.66;
 }
 
-/* ------------------------------------------------------------------- build -- */
+/* ------------------------------------------------------------------ build -- */
 
-.rustcraft-build {
+.rustcraft-page .rustcraft-section.rustcraft-build {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
-  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: clamp(48px, 6vw, 96px);
   align-items: start;
+  margin-top: clamp(56px, 5.4vw, 84px);
+  padding-top: 22px;
+  border-top: 1px solid var(--rc-line);
 }
 
 .rustcraft-build__copy p {
-  max-width: 65ch;
-  margin: 14px 0 0;
+  max-width: 62ch;
+  margin: 16px 0 0;
   color: var(--page-muted);
-  line-height: 1.8;
+  font-size: 1.0625rem;
+  line-height: 1.75;
 }
 
 .rustcraft-build__stack {
-  padding-top: 24px;
-  border-top: 1px solid var(--page-line);
+  padding-top: 0;
+  border-top: 0;
 }
 
 .rustcraft-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 0;
-  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Plain metadata, separated by middle dots rather than pill boxes. */
 .rustcraft-tags li {
-  padding: 0;
-  border: 0;
-  color: var(--page-muted);
-  font: 0.8125rem var(--font-sans);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rc-line);
+  color: var(--text-color);
+  font: 0.875rem 'Geologica', sans-serif;
 }
 
 .rustcraft-tags li + li::before {
-  content: '·';
-  margin: 0 8px;
-  color: var(--page-line);
+  content: none;
 }
 
-@media (max-width: 767px) {
-  .rustcraft-features,
-  .rustcraft-build {
+@media (max-width: 1100px) {
+  .rc-hero {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .rc-rail {
+    padding-right: 32px;
+  }
+
+  .rc-hero > .rustcraft-section {
+    padding-left: 32px;
+  }
+
+  .rustcraft-feature {
+    padding-right: 18px;
+  }
+
+  .rustcraft-feature + .rustcraft-feature {
+    padding-left: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .rc-hero {
     grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+
+  .rc-rail {
+    padding-right: 0;
+    padding-bottom: 28px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rc-line);
+  }
+
+  .rc-hero > .rustcraft-section {
+    padding-left: 0;
+  }
+
+  .rc-rail app-repo-button {
+    padding-top: 24px;
+  }
+
+  .rustcraft-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+
+  .rustcraft-feature:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .rustcraft-page .rustcraft-section.rustcraft-build {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .rustcraft-page.portfolio-shell {
+    width: calc(100% - 36px);
+  }
+
+  .rustcraft-carousel__bar {
+    flex-wrap: wrap;
+  }
+
+  .rustcraft-features {
+    grid-template-columns: 1fr;
+  }
+
+  .rustcraft-feature + .rustcraft-feature {
+    margin-top: 20px;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rc-line);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rustcraft-track,
-  .rustcraft-dot::after,
-  .rustcraft-carousel__nav {
+  .rustcraft-dot img,
+  .rustcraft-carousel__nav,
+  .rc-rail ::ng-deep .repo-button__arrow {
     transition: none;
   }
 }

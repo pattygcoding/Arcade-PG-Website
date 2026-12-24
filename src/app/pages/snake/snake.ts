@@ -105,6 +105,16 @@ export class Snake implements OnInit, AfterViewInit, OnDestroy {
         }
         load(WASM_URL);
         this.status.set(strings.snake.status.ready);
+        // The canvas is cropped by CSS to a wider backing store. If miniquad
+        // measured the canvas before the stylesheet settled, ask it to re-measure
+        // so pointer coordinates keep mapping 1:1 onto the board.
+        requestAnimationFrame(() => {
+          const canvas = this.canvasRef().nativeElement;
+          const cssWidth = Math.round(canvas.getBoundingClientRect().width);
+          if (cssWidth > 0 && Math.abs(canvas.width - cssWidth) > 4) {
+            window.dispatchEvent(new Event('resize'));
+          }
+        });
       } catch (error) {
         console.error('Failed to start Snake:', error);
         this.status.set(strings.snake.status.start_failed);

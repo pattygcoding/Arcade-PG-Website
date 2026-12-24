@@ -92,8 +92,9 @@ test.describe('chess engine', () => {
     await expect(page.locator(STATUS)).toHaveText(/your move/i);
 
     // The engine reports what it searched, and the last move is highlighted.
-    await expect(page.locator('.chess-stats dd').first()).toHaveText('White');
-    await expect(page.locator('.chess-stats dd').nth(1)).not.toHaveText('—');
+    await expect(page.locator('.chess-turn')).toContainText('White');
+    await expect(page.locator('.chess-score')).not.toHaveText('—');
+    await expect(page.locator('.chess-stats dd').first()).not.toHaveText('—');
     await expect(page.locator('.chess-square.is-last').first()).toBeVisible();
   });
 

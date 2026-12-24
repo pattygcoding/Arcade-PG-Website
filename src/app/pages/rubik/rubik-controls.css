@@ -1,8 +1,7 @@
-/* The control panel: palette, solve and playback.  Ported from the SvelteKit
-   original, with its hard-coded dark palette swapped for this site's theme
-   tokens so light mode works too. */
+/* Rubik's Cube solver controls - round 2 dock with hairline-separated sections. */
 :host {
   display: block;
+  height: 100%;
   --rubik-accent-text: rgb(var(--accent));
 }
 
@@ -13,25 +12,36 @@
 .controls {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
+  height: 100%;
+  align-items: stretch;
 }
 
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid rgb(var(--line) / 0.1);
-  background: rgb(var(--ink-900) / 0.6);
+  gap: 9px;
+  padding: 16px 22px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.panel + .panel {
+  border-top: 1px solid rgb(var(--line) / 0.12);
+}
+
+.panel.actions {
+  order: -1;
+  padding-top: 18px;
 }
 
 .panel h2 {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: rgb(var(--fg-strong));
+  font: 700 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--fg-muted));
 }
 
 .row {
@@ -39,10 +49,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-}
-
-.row.secondary button {
-  flex: 1 1 auto;
 }
 
 button {
@@ -84,81 +90,173 @@ button:disabled {
   cursor: not-allowed;
 }
 
-button.primary {
-  border-color: rgb(var(--accent) / 0.65);
-  background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--accent) / 0.8));
-  color: rgb(var(--on-accent));
-  font-weight: 700;
+/* Solve block: one solid primary, one segmented secondary row. */
+.panel.actions .row:first-of-type {
+  gap: 10px;
 }
 
-button.primary:hover:not(:disabled) {
-  background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--accent)));
-  border-color: rgb(var(--accent));
+.panel.actions .row.secondary {
+  flex-wrap: nowrap;
+  gap: 0;
+  margin-top: 1px;
+  border: 1px solid rgb(var(--line) / 0.16);
+  border-radius: 11px;
+  background: rgb(var(--ink-950) / 0.5);
+  overflow: hidden;
 }
 
-/* A disabled primary is a neutral disabled control, not a pale-green lure. */
-button.primary:disabled {
-  border-color: rgb(var(--line) / 0.16);
-  background: rgb(var(--ink-850));
-  color: rgb(var(--fg-muted));
-  opacity: 1;
-}
-
-.swatches {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.swatch {
-  padding: 6px 8px;
-  font-size: 0.8rem;
-}
-
-.swatch .dot {
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
-  background: var(--swatch);
-  border: 1px solid rgb(var(--ink-950) / 0.45);
-  flex: none;
-}
-
-.swatch .name {
+.panel.actions .row.secondary button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: rgb(var(--fg-soft));
+  font-size: 0.8rem;
   white-space: nowrap;
 }
 
-.swatch.is-active {
-  border-color: rgb(var(--accent));
-  background: rgb(var(--accent) / 0.12);
+.panel.actions .row.secondary button + button {
+  border-left: 1px solid rgb(var(--line) / 0.12);
 }
 
-.swatch.is-active .name {
+.panel.actions .row.secondary button:hover:not(:disabled) {
+  background: rgb(var(--line) / 0.06);
   color: rgb(var(--fg-strong));
+}
+
+.panel.actions button.primary {
+  flex: 1 1 auto;
+  min-height: 50px;
+  padding: 0 18px;
+  border: 1px solid rgb(var(--accent));
+  border-radius: 11px;
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+
+.panel.actions button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, rgb(var(--accent)) 86%, #fff);
+  border-color: rgb(var(--accent));
+}
+
+.panel.actions button.primary:disabled {
+  border-color: rgb(var(--line) / 0.16);
+  background: rgb(var(--ink-950) / 0.5);
+  color: rgb(var(--fg-muted));
+  opacity: 1;
 }
 
 .depth {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: rgb(var(--fg-muted));
+  white-space: nowrap;
 }
 
 .depth input {
-  width: 58px;
-  padding: 6px 8px;
+  width: 46px;
+  padding: 5px 4px;
+  text-align: center;
+  font-size: 0.82rem;
   border-radius: 8px;
   border: 1px solid rgb(var(--line) / 0.16);
   background: rgb(var(--ink-950));
   color: rgb(var(--fg));
-  font: inherit;
-  font-size: 0.78rem;
+  font-family: inherit;
 }
 
-/* Sticker counts per colour: anything that is not nine is flagged, so a
-   miscounted cube is obvious before you even press Solve. */
+.validation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgb(var(--fg-muted));
+}
+
+.validation.is-ok {
+  background: none;
+  color: rgb(var(--fg-soft));
+}
+
+.validation.is-ok::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+}
+
+.validation.is-impossible {
+  color: #fca5a5;
+}
+
+.panel .hint {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgb(var(--fg-muted));
+}
+
+/* Palette: a seven-tile paint tray. */
+.panel.palette .swatches {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.swatch {
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+}
+
+.swatch .dot {
+  width: 100%;
+  height: 40px;
+  border-radius: 9px;
+  border: 1px solid rgb(var(--line) / 0.24);
+  background: var(--swatch);
+}
+
+.swatch .name {
+  font-size: 0.78rem;
+  line-height: 1;
+  color: rgb(var(--fg-muted));
+  white-space: nowrap;
+}
+
+.swatch.is-active {
+  background: none;
+}
+
+.swatch.is-active .dot {
+  border-color: transparent;
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+.swatch.is-active .name {
+  color: rgb(var(--fg-strong));
+  font-weight: 600;
+}
+
+/* Sticker counts per colour: anything that is not nine is flagged. */
 .counts {
   display: flex;
   flex-wrap: wrap;
@@ -199,30 +297,42 @@ button.primary:disabled {
   border-color: rgb(var(--line) / 0.3);
 }
 
-.validation {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
-  margin: 0;
-  padding: 8px 10px;
-  border-radius: 9px;
-  border: 1px solid rgb(var(--line) / 0.16);
-  background: rgb(var(--ink-950));
-  font-size: 0.78rem;
-  line-height: 1.5;
+/* Playback. */
+.transport {
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.transport button {
+  min-width: 42px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+}
+
+.transport button.play {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 8px;
+  border-color: rgb(var(--fg-strong));
+  background: rgb(var(--fg-strong));
+  color: rgb(var(--ink-900));
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.transport button.play:hover:not(:disabled) {
+  border-color: rgb(var(--fg-strong));
+  background: color-mix(in srgb, rgb(var(--fg-strong)) 84%, rgb(var(--accent)));
+}
+
+.transport button.play:disabled {
+  border-color: rgb(var(--line) / 0.14);
+  background: rgb(var(--ink-950) / 0.5);
   color: rgb(var(--fg-muted));
-}
-
-.validation.is-ok {
-  border-color: rgb(var(--accent) / 0.45);
-  background: rgb(var(--accent) / 0.08);
-  color: var(--rubik-accent-text);
-}
-
-.validation.is-impossible {
-  border-color: rgb(248 113 113 / 0.45);
-  background: rgb(80 20 20 / 0.3);
-  color: #fca5a5;
+  opacity: 1;
 }
 
 .speed {
@@ -231,7 +341,7 @@ button.primary:disabled {
   grid-template-rows: auto auto;
   align-items: center;
   gap: 2px 10px;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   color: rgb(var(--fg-muted));
 }
 
@@ -247,16 +357,8 @@ button.primary:disabled {
   white-space: nowrap;
 }
 
-/* The ends caption sits under the track, so the direction is obvious. */
 .speed .ends {
-  grid-column: 2;
-  grid-row: 2;
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: rgb(var(--fg-muted));
+  display: none;
 }
 
 .speed input[type='range'] {
@@ -264,39 +366,15 @@ button.primary:disabled {
   grid-row: 1;
   width: 100%;
   accent-color: rgb(var(--accent));
-  /* The value is milliseconds per move, so small is fast.  Rendering the
-     control right-to-left puts the *slow* end on the left and the *fast* end
-     on the right, which is how people expect a speed slider to read, while the
-     value itself stays truthful. */
+  /* Milliseconds per move: small is fast, so the axis runs slow-to-fast left-to-right. */
   direction: rtl;
-}
-
-.transport button {
-  min-width: 46px;
-  font-size: 0.9rem;
-}
-
-.transport button.play {
-  flex: 1 1 auto;
-  border-color: rgb(var(--accent) / 0.65);
-  color: var(--rubik-accent-text);
-}
-
-.transport button.play:hover:not(:disabled) {
-  border-color: rgb(var(--accent));
-  background: rgb(var(--accent) / 0.1);
-}
-
-.transport button.play:disabled {
-  border-color: rgb(var(--line) / 0.16);
-  color: rgb(var(--fg-muted));
 }
 
 .summary {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 0;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: rgb(var(--fg-muted));
   font-variant-numeric: tabular-nums;
 }
@@ -311,13 +389,12 @@ button.primary:disabled {
   color: #fbbf24;
 }
 
-/* Every move stays reachable: the strip wraps instead of hiding nine of
-   nineteen moves behind an invisible horizontal scroll. */
+/* Every move stays reachable in an eight-column grid (<= 24 moves = 3 rows). */
 .timeline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-bottom: 4px;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  padding-bottom: 0;
   overflow: visible;
 }
 
@@ -325,20 +402,20 @@ button.primary:disabled {
   flex-direction: column;
   align-items: center;
   gap: 1px;
-  min-width: 42px;
-  padding: 5px 7px;
-  border-radius: 8px;
+  min-width: 0;
+  padding: 4px 0 3px;
+  border-radius: 9px;
   font-variant-numeric: tabular-nums;
 }
 
 .timeline .move .number {
   font-size: 0.78rem;
-  color: rgb(var(--fg-muted));
   line-height: 1;
+  color: rgb(var(--fg-muted));
 }
 
 .timeline .move .token {
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.1;
 }
@@ -383,17 +460,6 @@ button.primary:disabled {
   line-height: 1.5;
 }
 
-.meta {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0 4px;
-  font-size: 0.78rem;
-  color: rgb(var(--fg-muted));
-  font-variant-numeric: tabular-nums;
-}
-
 @media (pointer: coarse), (max-width: 767px) {
   button,
   .swatch {
@@ -401,8 +467,7 @@ button.primary:disabled {
   }
 
   .swatch .dot {
-    width: 18px;
-    height: 18px;
+    height: 36px;
   }
 }
 

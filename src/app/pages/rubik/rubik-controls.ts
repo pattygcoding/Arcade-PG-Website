@@ -123,24 +123,6 @@ export class RubikControls {
     format(this.t.playback.speed_value, { ms: this.cube().speed() }),
   );
 
-  /** Engine version and table size, shown in the footer. */
-  protected readonly engineLabel = computed(() => {
-    const cube = this.cube();
-    if (!cube.solverVersion()) return this.t.meta.no_solver;
-    const tables = cube.tableBytes();
-    if (!tables) return cube.solverVersion();
-    return `${cube.solverVersion()} - ${format(this.t.meta.tables, {
-      mb: (tables / 1024 / 1024).toFixed(1),
-    })}`;
-  });
-
-  /** One sentence about where the cube stands, shown in the footer. */
-  protected readonly stateLabel = computed(() => {
-    const cube = this.cube();
-    if (cube.isPaintedSolved()) return this.t.meta.solved;
-    return cube.isSolvable() ? this.t.meta.ready : this.t.meta.attention;
-  });
-
   /** The detail line under the palette counts. */
   protected readonly paletteHint = computed(() => {
     const missing = this.missing();

@@ -1,6 +1,4 @@
-/* SupremeMC page, ported from the portfolio's SupremeMC.css.  Fonts now follow
-   this site (Geologica for all text (mono only for code)); colours come from the shared token
-   aliases plus the portfolio's --page-* set. */
+/* SupremeMC page - round 2 "mod download landing page". */
 
 :host {
   display: block;
@@ -10,104 +8,107 @@
 .suprememc-page {
   --mc-grass: #6fbf4a;
   --mc-dirt: #8b5a2b;
-  --mc-surface: color-mix(in srgb, var(--bg-color) 88%, var(--text-color));
+}
+
+/* ---------- Shell + compact masthead ---------- */
+
+.suprememc-page.portfolio-shell {
+  width: min(1280px, calc(100% - 112px));
+  padding: 16px 0 0;
+  overflow-x: clip;
+}
+
+.suprememc-page .page-heading {
+  padding: 0;
+  animation: none;
+}
+
+.suprememc-page .page-eyebrow {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--page-line);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.suprememc-page .page-eyebrow > :first-child {
+  color: var(--page-accent-text);
+}
+
+.suprememc-page .page-eyebrow > :last-child {
+  color: var(--page-muted);
+  font-weight: 600;
 }
 
 .suprememc-label {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 10px;
   color: var(--page-accent-text);
   font: 700 0.72rem 'Geologica', sans-serif;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.suprememc-page .page-heading {
-  padding-bottom: 22px;
-}
-
-.suprememc-page .page-heading h1 {
-  margin: 20px 0 14px;
-  font-size: clamp(2.75rem, 4.4vw, 3.6rem);
 }
 
 .suprememc-page h2 {
   margin: 0;
   color: var(--text-color);
-  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
-  line-height: 1.2;
 }
+
+/* ---------- Hero: title block left, cube right ---------- */
 
 .suprememc-hero {
   display: grid;
-  grid-template-columns: minmax(280px, 4fr) 8fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 44px;
   align-items: center;
-  padding: 26px 0 30px;
-  border-bottom: 1px solid var(--page-line);
-  animation: suprememc-arrive 450ms 80ms ease both;
+  padding: 22px 0;
+  border-bottom: 0;
+}
+
+.suprememc-hero__copy {
+  order: 1;
+  min-width: 0;
 }
 
 .suprememc-hero__art {
-  position: relative;
-  margin: 0;
-  max-width: 430px;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--page-line);
-  background:
-    linear-gradient(var(--mc-grass) 0 10px, var(--mc-dirt) 10px 18px, transparent 18px) top / 100% 18px
-      no-repeat,
-    var(--mc-surface);
+  order: 2;
 }
 
-.suprememc-hero__art img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 18px;
-  image-rendering: pixelated;
+.suprememc-hero h1 {
+  margin: 0 0 18px;
+  max-width: none;
+  color: var(--text-color);
+  font-size: clamp(3.2rem, 7.2vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.025em;
 }
 
-html[data-theme='dark'] .suprememc-hero__art img {
-  filter: brightness(0.9);
+.suprememc-hero h2 {
+  max-width: 26ch;
+  margin: 0 0 12px;
+  color: var(--text-color);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
 }
 
 .suprememc-hero__copy > p {
-  margin: 16px 0 0;
+  max-width: 56ch;
+  margin: 0 0 28px;
   color: var(--page-muted);
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.68;
 }
 
-.suprememc-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  margin: 22px 0 0;
-  border: 1px solid var(--page-line);
-  background: var(--page-line);
-}
-
-.suprememc-stats > div {
+/* Primary download: one big filled action. */
+.suprememc-actions {
   display: flex;
-  flex-direction: column-reverse;
-  gap: 4px;
-  padding: 12px 14px;
-  background: var(--bg-color);
-}
-
-.suprememc-stats dt {
-  color: var(--page-muted);
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 600;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.suprememc-stats dd {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
   margin: 0;
-  color: var(--text-color);
-  font: 700 clamp(1.35rem, 2vw, 1.75rem) / 1.1 'Geologica', sans-serif;
 }
 
 .suprememc-download {
@@ -164,121 +165,326 @@ html[data-theme='dark'] .suprememc-hero__art img {
   height: 20px;
 }
 
-.suprememc-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 22px;
-}
-
-/* One primary action: the CurseForge download is filled; the source link is a
-   quiet outline. */
 .suprememc-actions .suprememc-download:not(.suprememc-download--github) {
-  border-color: var(--page-accent);
+  width: min(100%, 560px);
+  min-height: 90px;
+  padding: 0 26px 0 24px;
+  gap: 18px;
+  border: 1px solid var(--page-accent);
   background: var(--page-accent);
   color: rgb(var(--on-accent));
 }
 
 .suprememc-actions .suprememc-download:not(.suprememc-download--github):hover {
-  border-color: color-mix(in srgb, var(--page-accent) 88%, #000);
-  background: color-mix(in srgb, var(--page-accent) 88%, #000);
+  border-color: color-mix(in srgb, var(--page-accent) 86%, #000);
+  background: color-mix(in srgb, var(--page-accent) 86%, #000);
   color: rgb(var(--on-accent));
 }
 
-.suprememc-download--github {
-  border-color: var(--page-line);
-  background: transparent;
+.suprememc-actions .suprememc-download__logo {
+  width: 42px;
+  height: 42px;
+}
+
+.suprememc-actions .suprememc-download__copy {
+  gap: 3px;
+}
+
+.suprememc-actions .suprememc-download__copy strong {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.suprememc-actions .suprememc-download__copy span {
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0.9;
+  color: inherit;
+}
+
+.suprememc-actions .suprememc-download__arrow {
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+}
+
+/* GitHub becomes a quiet inline text link with its subtitle. */
+.suprememc-actions .suprememc-download--github {
+  width: auto;
+  min-height: 0;
+  padding: 2px 0;
+  gap: 10px;
+  border: 0;
+  background: none;
   color: var(--text-color);
 }
 
-.suprememc-download--github:hover {
-  border-color: var(--page-accent);
-  background: color-mix(in srgb, var(--page-accent) 10%, transparent);
-  color: var(--text-color);
+.suprememc-actions .suprememc-download--github:hover {
+  border: 0;
+  background: none;
+  color: var(--page-accent-text);
 }
 
-@keyframes suprememc-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.suprememc-download--github .suprememc-download__logo {
+  width: 19px;
+  height: 19px;
+  color: var(--page-muted);
 }
+
+.suprememc-download--github .suprememc-download__copy {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.suprememc-download--github .suprememc-download__copy strong {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.suprememc-download--github .suprememc-download__copy span {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  opacity: 1;
+  color: var(--page-muted);
+}
+
+.suprememc-download--github .suprememc-download__arrow {
+  width: 17px;
+  height: 17px;
+  margin-left: 0;
+}
+
+/* Version metadata: quiet, dot-separated. */
+.suprememc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--page-muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.suprememc-meta li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.suprememc-meta li + li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin: 0 14px;
+  background: var(--page-accent);
+}
+
+.suprememc-meta li:first-child {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+/* Cube as the hero object: no tile, nebula + orbit ring behind it. */
+.suprememc-hero__art {
+  position: relative;
+  justify-self: end;
+  width: min(452px, 100%);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+
+.suprememc-hero__art::before {
+  content: '';
+  position: absolute;
+  inset: -26% -30%;
+  z-index: -1;
+  background: radial-gradient(
+    46% 46% at 50% 50%,
+    rgba(126, 84, 230, 0.4) 0%,
+    rgba(74, 86, 220, 0.2) 46%,
+    transparent 72%
+  );
+}
+
+.suprememc-hero__art::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 116%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid color-mix(in srgb, var(--text-color) 11%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.suprememc-hero__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  filter: none;
+  image-rendering: pixelated;
+}
+
+/* ---------- Stats: one quiet hairline strip ---------- */
+
+.suprememc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--page-line);
+  border-bottom: 1px solid var(--page-line);
+  background: none;
+}
+
+.suprememc-stats > div {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+  padding: 16px 24px 16px 28px;
+  border-left: 1px solid var(--page-line);
+  background: none;
+}
+
+.suprememc-stats > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.suprememc-stats dd {
+  order: -1;
+  margin: 0;
+  color: var(--text-color);
+  font-family: 'Geologica', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.suprememc-stats dt {
+  color: var(--page-muted);
+  font-family: 'Geologica', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* ---------- Features: numbered editorial columns ---------- */
 
 .suprememc-section {
-  padding: clamp(36px, 5vw, 60px) 0 0;
+  padding: 58px 0 0;
 }
 
 .suprememc-section__head {
-  margin-bottom: 26px;
+  margin-bottom: 30px;
+}
+
+.suprememc-section__head h2 {
+  font-size: clamp(1.9rem, 3.1vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.018em;
 }
 
 .suprememc-section__head > p {
-  max-width: 760px;
-  margin: 14px 0 0;
+  max-width: 68ch;
+  margin: 16px 0 0;
   color: var(--page-muted);
-  line-height: 1.8;
+  font-size: 0.95rem;
+  line-height: 1.68;
 }
 
-/* Three rule-headed editorial columns instead of a boxed mosaic. */
 .suprememc-features {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 72px;
   margin: 0;
   padding: 0;
   list-style: none;
   border: 0;
   background: none;
+  counter-reset: suprememc-feature;
 }
 
 .suprememc-feature {
-  display: flex;
-  flex-direction: column;
-  padding: 20px 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 22px 0 28px;
   border-top: 1px solid var(--page-line);
   background: none;
+  counter-increment: suprememc-feature;
 }
 
 .suprememc-feature__icon {
-  width: 26px;
-  height: 26px;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  width: 28px;
+  height: 28px;
   color: var(--page-accent);
 }
 
+.suprememc-feature::before {
+  content: counter(suprememc-feature, decimal-leading-zero);
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  color: var(--page-muted);
+  font: 700 0.78rem / 1 'Geologica', sans-serif;
+}
+
 .suprememc-feature h3 {
-  margin: 14px 0 6px;
+  grid-column: 1 / -1;
+  margin: 16px 0 8px;
   color: var(--text-color);
-  font-size: 1.08rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
 }
 
 .suprememc-feature p {
-  flex: 0;
+  grid-column: 1 / -1;
+  max-width: 50ch;
   margin: 0;
   color: var(--page-muted);
-  font-size: 0.9rem;
-  line-height: 1.7;
+  font-size: 0.92rem;
+  line-height: 1.68;
 }
 
 .suprememc-tags {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: 0;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
 
-/* Examples read as a line of text, not a row of buttons. */
 .suprememc-tags li {
   padding: 0;
   border: 0;
   color: var(--page-muted);
   font-family: 'Geologica', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   line-height: 1.7;
 }
 
@@ -288,110 +494,146 @@ html[data-theme='dark'] .suprememc-hero__art img {
   color: var(--page-accent);
 }
 
-/* The technology stack keeps its compact chips. */
+/* ---------- Build: full-bleed band, changelog rows ---------- */
+
+.suprememc-build {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 72px;
+  align-items: start;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: 58px;
+  padding: 64px max(24px, calc(50vw - 640px)) 70px;
+  background: rgb(var(--ink-900));
+  border-top: 1px solid var(--page-line);
+  border-bottom: 1px solid var(--page-line);
+}
+
+.suprememc-build .suprememc-section__head {
+  margin-bottom: 0;
+}
+
+.suprememc-build .suprememc-section__head > p {
+  max-width: 46ch;
+  margin-top: 18px;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
 .suprememc-tags--stack {
-  gap: 6px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 26px;
 }
 
 .suprememc-tags--stack li {
-  padding: 4px 8px;
-  border: 1px solid color-mix(in srgb, var(--page-accent) 55%, var(--page-line));
+  padding: 5px 10px;
+  border: 1px solid var(--page-line);
+  background: none;
   color: var(--text-color);
+  font-size: 0.74rem;
+  line-height: 1.4;
 }
 
 .suprememc-tags--stack li + li::before {
   content: none;
 }
 
-.suprememc-build {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: clamp(28px, 4vw, 64px);
-  align-items: start;
-}
-
 .suprememc-timeline {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-left: 2px solid var(--page-line);
+  border-left: 0;
 }
 
 .suprememc-timeline li {
-  position: relative;
-  padding: 0 0 26px 26px;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 0 28px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--page-line);
+}
+
+.suprememc-timeline li::before {
+  display: none;
 }
 
 .suprememc-timeline li:last-child {
   padding-bottom: 0;
 }
 
-.suprememc-timeline li::before {
-  content: '';
-  position: absolute;
-  top: 4px;
-  left: -7px;
-  width: 12px;
-  height: 12px;
-  background: var(--page-accent);
-}
-
 .suprememc-timeline__version {
   color: var(--text-color);
-  font: 700 1rem 'Geologica', sans-serif;
+  font: 700 1.45rem / 1.1 'Geologica', sans-serif;
+  letter-spacing: -0.012em;
 }
 
 .suprememc-timeline p {
-  max-width: 64ch;
-  margin: 6px 0 0;
+  max-width: 56ch;
+  margin: 0;
   color: var(--page-muted);
   font-size: 0.92rem;
-  line-height: 1.7;
+  line-height: 1.66;
 }
 
-@media (max-width: 1100px) {
-  .suprememc-features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* ---------- Light theme ---------- */
+
+:host-context(html[data-theme='light']) .suprememc-hero__art::before {
+  background: radial-gradient(46% 46% at 50% 50%, rgba(126, 84, 230, 0.16) 0%, transparent 70%);
 }
 
-@media (max-width: 767px) {
-  .suprememc-hero,
-  .suprememc-build {
-    grid-template-columns: 1fr;
-  }
+:host-context(html[data-theme='light']) .suprememc-build {
+  background: rgb(var(--ink-800));
+}
 
-  .suprememc-actions {
+@media (max-width: 1080px) {
+  .suprememc-hero {
     grid-template-columns: 1fr;
   }
 
   .suprememc-hero__art {
-    max-width: 360px;
+    justify-self: start;
+    width: min(420px, 100%);
+  }
+
+  .suprememc-build {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .suprememc-page.portfolio-shell {
+    width: calc(100% - 36px);
+    padding-top: 16px;
+  }
+
+  .suprememc-features {
+    grid-template-columns: 1fr;
   }
 
   .suprememc-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .suprememc-download {
-    display: flex;
-    gap: 12px;
-    padding: 12px 16px;
+  .suprememc-stats > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
   }
 
-  .suprememc-features {
+  .suprememc-stats > div:nth-child(n + 3) {
+    border-top: 1px solid var(--page-line);
+  }
+
+  .suprememc-timeline li {
     grid-template-columns: 1fr;
+    gap: 6px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .suprememc-hero {
-    animation: none;
-  }
-
   .suprememc-download {
     transition: none;
   }
 }
-

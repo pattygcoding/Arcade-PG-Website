@@ -1,5 +1,4 @@
-/* Chess - the Rust/WebAssembly engine on a board.
-   Uses the shared shell and theme tokens, so light mode needs no second palette. */
+/* Chess - round 2 "analysis desk": dark desk in both themes, study board + one rail. */
 
 :host {
   display: block;
@@ -7,101 +6,310 @@
 }
 
 .chess-page {
-  /* Dark mode keeps the board a shade of the site's navy; both themes are tuned
-     so the two piece colours always have somewhere to sit. */
-  --board-light: #aebccb;
-  --board-dark: #5f7188;
-  --board-piece-white: #fbfdfc;
-  --board-piece-black: #161b23;
-  /* A coordinate is printed on the square itself, so it borrows the opposite
-     piece colour to stay readable: dark ink on a light square, light on a dark. */
-  --board-coord-on-light: color-mix(in srgb, var(--board-piece-black) 80%, transparent);
-  --board-coord-on-dark: color-mix(in srgb, var(--board-piece-white) 84%, transparent);
-  --board-mark: color-mix(in srgb, var(--page-accent) 30%, transparent);
-  --board-select: color-mix(in srgb, var(--page-accent) 48%, transparent);
-  --board-capture: color-mix(in srgb, #d9534f 70%, transparent);
+  --desk: #0a0e15;
+  --desk-deep: #070a10;
+  --desk-band: #0b1017;
+  --desk-line: rgba(255, 255, 255, 0.12);
+  --desk-line-soft: rgba(255, 255, 255, 0.09);
+  --ink: #f2f5f3;
+  --ink-2: #e6ebe8;
+  --muted: #9aa3b0;
+  --dim: #8b95a3;
+  --accent: #8debc4;
+  --on-accent: #05070c;
+  --board-light: #e7e1d1;
+  --board-dark: #5d7085;
+  --board-piece-white: #fbfaf6;
+  --board-piece-black: #10151c;
+  --board-mark: color-mix(in srgb, var(--accent) 26%, transparent);
+  --board-select: color-mix(in srgb, var(--accent) 46%, transparent);
+  --board-capture: #d9534f;
+  position: relative;
+  z-index: 1;
+  padding-top: 8px;
+  padding-bottom: 24px;
+  background: #05070c;
+  color: var(--ink);
+  font-family: 'Geologica', sans-serif;
 }
-:host-context(html[data-theme='light']) .chess-page {
-  --board-light: #e2e6ea;
-  --board-dark: #8697a9;
-  --board-piece-white: #ffffff;
-  --board-piece-black: #12161c;
+
+/* Starfield + faint nebula behind everything (CSS only). */
+.chess-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 560px at 84% -8%, rgba(141, 235, 196, 0.13), transparent 62%),
+    radial-gradient(820px 520px at 2% 108%, rgba(96, 132, 196, 0.17), transparent 64%), #05070c;
 }
+
+.chess-page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.78;
+  background-image:
+    radial-gradient(1px 1px at 21px 34px, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 113px 147px, rgba(255, 255, 255, 0.3) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 187px 61px, rgba(141, 235, 196, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 251px 219px, rgba(255, 255, 255, 0.22) 50%, transparent 51%),
+    radial-gradient(1px 1px at 63px 262px, rgba(255, 255, 255, 0.36) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 317px 121px, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 146px 303px, rgba(190, 210, 255, 0.34) 50%, transparent 51%),
+    radial-gradient(1px 1px at 402px 44px, rgba(255, 255, 255, 0.26) 50%, transparent 51%);
+  background-size:
+    300px 260px,
+    340px 300px,
+    430px 380px,
+    370px 330px,
+    320px 290px,
+    470px 410px,
+    410px 360px,
+    520px 440px;
+  background-repeat: repeat;
+}
+
+.chess-page * {
+  letter-spacing: 0;
+}
+
+.chess-page :is(button, select, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Masthead ---------- */
 
 .chess-page .page-heading {
-  padding-bottom: 22px;
-}
-.chess-page .page-heading h1 {
-  margin: 20px 0 14px;
-  font-size: clamp(2.75rem, 4.4vw, 3.6rem);
-}
-.chess-page .page-heading p {
-  max-width: 64ch;
-}
-.chess-section {
-  margin-top: 24px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 820px);
+  grid-template-areas:
+    'eyebrow actions'
+    'title copy';
+  column-gap: 40px;
+  row-gap: 6px;
+  align-items: end;
+  padding: 0 0 12px;
+  margin: 0 0 10px;
+  border-bottom: 1px solid var(--desk-line);
 }
 
-.chess-section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
+.chess-page .page-eyebrow {
+  grid-area: eyebrow;
+  justify-content: flex-start;
   gap: 12px;
-  margin-bottom: 14px;
+  height: 30px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  font-size: 0.7rem;
 }
 
-.chess-section-label {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--page-accent-text);
-  font: 700 0.7rem var(--font-sans);
+.chess-page .page-eyebrow > :first-child {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.7rem;
 }
 
-.chess-section-head h2 {
+.chess-page .page-eyebrow .eyebrow-tech {
+  color: #97a1af;
+  font-family: 'Geologica', sans-serif;
+  font-size: 0.68rem;
+  gap: 7px;
+}
+
+.chess-page .page-eyebrow .eyebrow-tech svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.8;
+}
+
+.chess-page .page-heading h1 {
+  grid-area: title;
+  align-self: start;
   margin: 0;
-  color: var(--text-color);
-  font: 700 1.5rem/1.25 'Geologica', sans-serif;
+  max-width: none;
+  color: var(--ink);
+  font: 700 2.05rem/1.08 'Geologica', sans-serif;
 }
 
-.chess-status-line {
-  min-width: 11rem;
-  color: var(--text-color-2);
-  font: 600 0.9rem 'Geologica', sans-serif;
-  text-align: right;
+.chess-page .page-heading p {
+  grid-area: copy;
+  margin: 0;
+  max-width: none;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.chess-actions {
+  grid-area: actions;
+  justify-self: end;
+  align-self: center;
+  margin: 0;
+}
+
+.chess-actions ::ng-deep .repo-button {
+  margin: 0;
+  padding: 5px 9px 5px 6px;
+  gap: 8px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid rgba(141, 235, 196, 0.42);
+  color: var(--accent);
+}
+
+.chess-actions ::ng-deep .repo-button:hover,
+.chess-actions ::ng-deep .repo-button:focus-visible {
+  background: rgba(141, 235, 196, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chess-actions ::ng-deep .repo-button__icon {
+  width: 22px;
+  height: 22px;
+  font-size: 0.82rem;
+  border-radius: 4px;
+  background: rgba(141, 235, 196, 0.14);
+}
+
+.chess-actions ::ng-deep .repo-button__label {
+  font: 600 0.72rem/1.1 'Geologica', sans-serif;
+}
+
+.chess-actions ::ng-deep .repo-button__path {
+  display: none;
+}
+
+.chess-actions ::ng-deep .repo-button__arrow {
+  margin-left: 2px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Layout ---------- */
+
+.chess-section {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
 }
 
 .chess-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(19rem, 1fr);
-  gap: 22px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 516px);
+  gap: 40px;
+  align-items: stretch;
 }
 
-.chess-stage {
+/* ---------- Study board frame + rails ---------- */
+
+.chess-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--desk-line);
+  border-radius: 10px;
+  background: var(--desk);
+}
+
+.chess-boardwrap {
   position: relative;
-  padding: 14px;
-  border: 1px solid var(--page-line);
-  border-radius: 14px;
-  background: var(--page-surface);
+  display: grid;
+  grid-template-columns: 22px 18px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 8px;
+  min-width: 0;
+}
+
+.chess-ranks {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+}
+
+.chess-ranks span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 2px;
+  color: var(--dim);
+  font: 600 0.66rem/1 'Geologica', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.chess-files {
+  grid-column: 3;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.chess-files span {
+  text-align: center;
+  color: var(--dim);
+  font: 600 0.66rem/1 'Geologica', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vertical eval bar: White grows from the bottom. */
+.chess-eval {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  width: 22px;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  background: var(--desk-deep);
+  overflow: hidden;
+}
+
+.chess-eval::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  width: auto;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.chess-eval span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  background: var(--accent);
+  transition: height 0.25s ease;
 }
 
 .chess-board {
+  grid-column: 3;
+  grid-row: 1;
   display: grid;
-  /* Both axes are fixed `1fr` tracks, so every square is exactly one eighth of
-     the board.  With the implicit `auto` rows the grid gave a row holding pieces
-     its content height and an empty row nothing, which stretched the two kinds
-     of row by different amounts and made the squares come out unequal. */
   grid-template-columns: repeat(8, minmax(0, 1fr));
   grid-template-rows: repeat(8, minmax(0, 1fr));
   aspect-ratio: 1;
   width: 100%;
-  /* The board is the measuring stick for everything drawn on it: a square is
-     12.5cqw wide, and the pieces and coordinates are sized from that below. */
   container-type: inline-size;
   overflow: hidden;
-  border-radius: 8px;
-  border: 1px solid var(--page-line);
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  border-radius: 3px;
   user-select: none;
   touch-action: manipulation;
 }
@@ -111,13 +319,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* `minmax(0, 1fr)` already pins the track; these keep a tall glyph from
-     asking for more room than the square has. */
   min-width: 0;
   min-height: 0;
-  /* The glyphs are drawn at just under a square's own width, which is what makes
-     a piece read as a piece rather than as a small mark in the middle. */
-  font-size: 12cqw;
+  font-size: 11.6cqw;
   line-height: 1;
 }
 
@@ -158,18 +362,9 @@
 .chess-piece {
   position: relative;
   z-index: 1;
-  /* Monochrome symbol fonts, named ahead of the platform's fallback: the chess
-     code points are also in the colour emoji fonts, and a colour glyph would
-     ignore the piece's `color` and paint both sides the same.  The text
-     presentation selector on each glyph says the same thing a second time. */
   font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
-  /* The glyphs are drawn sitting on the text baseline with all of their height
-     above it, so a centred line box leaves a piece floating high in its square.
-     The nudge drops it back onto the square's floor. */
   transform: translateY(0.04em);
-  /* A single glyph, outlined in the opposite colour so it reads on either
-     square tone; `paint-order` keeps the stroke behind the fill. */
-  -webkit-text-stroke: 0.03em var(--piece-stroke);
+  -webkit-text-stroke: 0.028em var(--piece-stroke);
   paint-order: stroke fill;
 }
 
@@ -188,7 +383,7 @@
   width: 26%;
   height: 26%;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--page-accent) 72%, transparent);
+  background: color-mix(in srgb, #0e7a5c 82%, transparent);
 }
 
 .chess-target.is-capture {
@@ -197,51 +392,25 @@
   height: 92%;
   border-radius: 12%;
   background: transparent;
-  border: 3px solid var(--board-capture);
+  border: 3px solid #c9483f;
 }
 
-/* The file letters and the rank numbers.  They are the board's own furniture, so
-   they scale with a square rather than with the viewport, and each one is drawn in
-   whichever piece colour reads against the square it happens to sit on. */
+/* In-square coordinates are hidden: the study rails carry them. */
 .chess-coord {
-  position: absolute;
-  left: 0.25em;
-  bottom: 0.12em;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: clamp(0.62rem, 1.5cqw, 0.78rem);
-  line-height: 1;
-  pointer-events: none;
+  display: none;
 }
 
-.chess-square.is-light .chess-coord {
-  color: var(--board-coord-on-light);
-  text-shadow: 0 0 0.2em var(--board-light);
-}
-
-.chess-square.is-dark .chess-coord {
-  color: var(--board-coord-on-dark);
-  text-shadow: 0 0 0.2em var(--board-dark);
-}
-
-.chess-coord.is-file {
-  left: auto;
-  right: 0.25em;
-}
-
-/* The promotion chooser floats over the board, so it never moves the layout. */
+/* Promotion chooser floats over the board wrap. */
 .chess-promotion {
   position: absolute;
-  inset: 14px;
+  inset: 0;
   z-index: 5;
   display: grid;
   place-items: center;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--bg-color) 78%, transparent);
+  border-radius: 6px;
+  background: rgba(5, 7, 12, 0.78);
 }
 
-/* Without this, the grid above would beat the element's own `hidden` attribute and
-   an invisible overlay would swallow every click on the board. */
 .chess-promotion[hidden] {
   display: none;
 }
@@ -250,81 +419,225 @@
   display: flex;
   gap: 10px;
   padding: 14px;
-  border: 1px solid var(--page-line);
-  border-radius: 12px;
-  background: var(--bg-color);
+  border: 1px solid var(--desk-line);
+  border-radius: 10px;
+  background: var(--desk);
 }
 
 .chess-promotion-picker button {
   position: relative;
   width: 3.4rem;
   height: 3.4rem;
-  /* No padding, so the button's own text and the line art laid over it centre on
-     the same box. */
   padding: 0;
+  border: 1px solid var(--desk-line);
+  border-radius: 6px;
+  background: transparent;
   font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
   font-size: 1.9rem;
   line-height: 1;
   color: var(--board-piece-white);
+  cursor: pointer;
 }
 
-.chess-eval {
-  position: relative;
-  height: 8px;
-  margin-top: 14px;
-  border: 1px solid var(--page-line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--text-color) 8%, transparent);
+/* ---------- Right rail ---------- */
+
+.chess-rail {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+  border: 1px solid var(--desk-line);
+  border-radius: 10px;
+  background: var(--desk);
   overflow: hidden;
 }
 
-.chess-eval::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  background: var(--page-line);
+.chess-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--desk-line-soft);
 }
 
-.chess-eval span {
-  display: block;
-  height: 100%;
-  background: var(--page-accent);
-  transition: width 0.25s ease;
+.chess-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-.chess-message {
-  min-height: 1.4rem;
+.chess-status-line {
+  min-width: 0;
+  min-width: 0;
+  text-align: left;
+  color: var(--ink);
+  font: 700 1.12rem/1.2 'Geologica', sans-serif;
+}
+
+.chess-turn {
+  margin-left: auto;
+  color: var(--muted);
+  font: 600 0.7rem/1.2 'Geologica', sans-serif;
+  white-space: nowrap;
+}
+
+.chess-block {
+  padding: 12px 18px;
+  border-top: 1px solid var(--desk-line-soft);
+}
+
+.chess-block:first-of-type {
+  border-top: 0;
+}
+
+.chess-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chess-label {
+  color: var(--muted);
+  font: 700 0.62rem/1.2 'Geologica', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.chess-label-meta {
+  color: var(--dim);
+  font: 600 0.66rem/1.2 'Geologica', sans-serif;
+}
+
+.chess-evalrow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.chess-score {
+  color: var(--ink);
+  font: 700 2.5rem/1 'Geologica', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.chess-score-unit {
+  color: var(--muted);
+  font: 600 0.68rem/1.2 'Geologica', sans-serif;
+}
+
+.chess-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 14px;
   margin: 12px 0 0;
-  color: var(--page-accent);
-  font-size: 0.9rem;
+  padding-top: 10px;
+  border-top: 1px solid var(--desk-line-soft);
 }
 
-.chess-message.is-warn {
-  color: #f0b429;
+.chess-stats dt {
+  margin-bottom: 2px;
+  color: var(--dim);
+  font: 700 0.6rem/1.2 'Geologica', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chess-stats dd {
+  margin: 0;
+  color: var(--ink-2);
+  font: 600 0.84rem/1.2 'Geologica', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.chess-evalblock .chess-note {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font: 500 0.7rem/1.45 'Geologica', sans-serif;
+}
+
+.chess-movesblock {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chess-moves {
+  max-height: none;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font: 600 0.84rem/1.2 'Geologica', sans-serif;
+}
+
+.chess-moves li {
+  display: grid;
+  grid-template-columns: 1.9rem 1fr 1fr;
+  gap: 6px;
+  padding: 6px 0;
+  border-radius: 0;
+  background: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.chess-moves li:last-child {
+  border-bottom: 0;
+}
+
+.chess-moves .is-number {
+  color: #7f8997;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chess-moves li span:not(.is-number):not(.is-empty) {
+  color: var(--ink-2);
+}
+
+.chess-moves li:last-child span:not(.is-number):not(.is-empty):not(:empty) {
+  color: var(--accent);
+}
+
+.chess-moves .is-empty {
+  color: var(--dim);
+}
+
+/* Tools block */
+.chess-tools {
+  background: var(--desk-band);
+}
+
+.chess-actions-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 8px;
+  margin: 0;
 }
 
 .chess-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
   align-items: center;
-  margin-top: 14px;
+  gap: 10px;
 }
 
 .chess-controls button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid var(--page-line);
-  border-radius: 9px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
   background: transparent;
-  color: var(--text-color);
-  font: 600 0.85rem 'Geologica', sans-serif;
+  color: var(--ink-2);
+  font: 600 0.76rem/1 'Geologica', sans-serif;
   cursor: pointer;
   transition:
     border-color 150ms ease,
@@ -332,8 +645,8 @@
 }
 
 .chess-controls button:hover:not(:disabled) {
-  border-color: var(--page-accent);
-  background: color-mix(in srgb, var(--page-accent) 10%, transparent);
+  border-color: var(--accent);
+  background: rgba(141, 235, 196, 0.1);
 }
 
 .chess-controls button:disabled {
@@ -342,130 +655,99 @@
 }
 
 .chess-controls button.is-primary {
-  border-color: var(--page-accent);
-  background: var(--page-accent);
-  color: rgb(var(--on-accent));
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 700;
 }
 
 .chess-controls button.is-primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--page-accent) 88%, #000);
-  border-color: color-mix(in srgb, var(--page-accent) 88%, #000);
+  border-color: #6fd9ae;
+  background: #6fd9ae;
 }
 
-.chess-controls label {
-  color: var(--page-muted);
-  font: 700 0.7rem var(--font-sans);
+.chess-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: end;
 }
 
-.chess-controls select {
-  min-height: 40px;
-  font: 600 0.85rem 'Geologica', sans-serif;
-  color: var(--text-color);
-  background: var(--bg-color);
-  border: 1px solid var(--page-line);
-  border-radius: 9px;
-  padding: 8px 10px;
+.chess-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.chess-field label {
+  color: var(--dim);
+  font: 700 0.6rem/1.2 'Geologica', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chess-field select {
+  width: 100%;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: var(--desk-deep);
+  color: var(--ink-2);
+  font: 600 0.76rem/1 'Geologica', sans-serif;
+  color-scheme: dark;
+}
+
+/* Perft block */
+.chess-perftblock {
+  padding-bottom: 14px;
+}
+
+.chess-perft-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .chess-perft-controls {
-  margin-top: 10px;
-}
-
-/* One instrument panel in the right column, hairline-separated, so the board
-   stays the only raised card. */
-.chess-sidebar {
-  overflow: hidden;
-  border: 1px solid var(--page-line);
-  border-radius: 14px;
-  background: var(--page-surface);
-}
-
-.chess-panel {
-  margin-top: 0;
-  padding: 14px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-.chess-panel + .chess-panel {
-  border-top: 1px solid var(--page-line);
-}
-
-.chess-panel h3 {
-  margin: 0 0 10px;
-  color: var(--text-color);
-  font-size: 0.95rem;
-}
-
-.chess-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px 16px;
   margin: 0;
 }
 
-.chess-stats dt {
-  margin-bottom: 3px;
-  color: var(--page-muted);
-  font: 700 0.74rem var(--font-sans);
-}
-
-.chess-stats dd {
-  margin: 0;
-  color: var(--text-color-2);
-  font: 600 0.95rem var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
-
-.chess-moves {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  max-height: 16rem;
-  overflow-y: auto;
-  font: 500 0.82rem var(--font-sans);
-}
-
-.chess-moves li {
-  display: grid;
-  grid-template-columns: 2.4rem 1fr 1fr;
-  gap: 8px;
-  padding: 3px 4px;
-  border-radius: 5px;
-}
-
-.chess-moves li:nth-child(odd) {
-  background: color-mix(in srgb, var(--text-color) 4%, transparent);
-}
-
-.chess-moves .is-number {
-  color: var(--page-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.chess-moves li:last-child span:not(.is-number):not(.is-empty):not(:empty) {
-  color: var(--page-accent-text);
-}
-
-.chess-moves .is-empty {
-  color: var(--page-muted);
+.chess-perft-head .chess-controls button {
+  min-height: 30px;
+  height: 30px;
+  padding: 0 9px;
+  font-size: 0.7rem;
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .chess-perft {
   width: 100%;
+  margin-top: 9px;
   border-collapse: collapse;
-  font: 500 0.76rem var(--font-sans);
+  font: 600 0.72rem/1.2 'Geologica', sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
-.chess-perft th,
-.chess-perft td {
+.chess-perft th {
+  padding: 0 0 5px;
   text-align: left;
-  padding: 4px 6px;
-  border-bottom: 1px solid var(--page-line);
-  color: var(--page-muted);
+  color: var(--dim);
+  font: 700 0.58rem/1.2 'Geologica', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.chess-perft td {
+  padding: 6px 0;
+  text-align: left;
+  color: var(--ink-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .chess-perft th:not(:first-child),
@@ -474,50 +756,73 @@
 }
 
 .chess-perft tr.is-idle td {
-  padding: 8px 6px;
-  border-bottom: 0;
+  padding: 8px 0 2px;
   text-align: left;
-  color: var(--page-muted);
+  border-bottom: 0;
+  color: var(--dim);
+  font-weight: 500;
 }
 
 .chess-perft td.is-ok {
-  color: var(--page-accent);
+  color: var(--accent);
 }
 
 .chess-perft td.is-bad {
   color: #ef6f6f;
 }
 
-.chess-note {
+.chess-perftblock .chess-note {
   margin: 8px 0 0;
-  color: var(--page-muted);
-  font-size: 0.78rem;
-  line-height: 1.55;
+  color: var(--dim);
+  font: 500 0.67rem/1.45 'Geologica', sans-serif;
 }
 
-.chess-actions {
-  --repo-button-offset: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 18px;
-}
+/* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
   .chess-layout {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .chess-page .page-heading {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'eyebrow'
+      'title'
+      'copy'
+      'actions';
+  }
+
+  .chess-actions {
+    justify-self: start;
+  }
 }
 
 @media (max-width: 767px) {
-  .chess-stage {
+  .chess-frame {
     padding: 10px;
   }
-  .chess-promotion {
-    inset: 10px;
+
+  .chess-rail {
+    border-radius: 8px;
   }
-  .chess-status-line {
-    text-align: left;
+
+  .chess-block {
+    padding: 12px 16px;
+  }
+
+  .chess-status {
+    padding: 12px 16px;
+  }
+
+  .chess-perft-head {
+    flex-wrap: wrap;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .chess-eval span,
+  .chess-controls button {
+    transition: none;
+  }
+}

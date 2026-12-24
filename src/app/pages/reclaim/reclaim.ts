@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { RepoButton } from '../../components/repo-button/repo-button';
 import { strings } from '../../i18n/i18n';
 
 /**
@@ -15,7 +14,6 @@ type GameKey = 'ArrowLeft' | 'ArrowRight' | 'Space';
 
 @Component({
   selector: 'app-reclaim',
-  imports: [RepoButton],
   templateUrl: './reclaim.html',
   styleUrl: './reclaim.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

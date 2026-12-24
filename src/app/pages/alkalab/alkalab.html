@@ -19,9 +19,7 @@
       </span>
     </div>
     <h1>{{ t.alkalab.title }}</h1>
-    <p>
-      {{ t.alkalab.description }}
-    </p>
+    <p>{{ t.alkalab.description }}</p>
     <div class="alkalab-repo-actions">
       <app-repo-button [href]="repo" />
       <app-repo-button [href]="legacyRepo" [label]="t.alkalab.legacy_repo" variant="secondary" />
@@ -29,19 +27,17 @@
   </header>
 
   <section class="alkalab-section" aria-labelledby="alkalab-lab-title">
-    <div class="alkalab-section-head">
-      <div>
-        <span class="alkalab-section-label">{{ t.alkalab.section_label }}</span>
-        <h2 id="alkalab-lab-title">{{ t.alkalab.lab_title }}</h2>
-      </div>
-    </div>
-
     <div class="alkalab-lab">
       <div class="alkalab-hud">
+        <div class="lab-title">
+          <span class="alkalab-section-label">{{ t.alkalab.section_label }}</span>
+          <h2 id="alkalab-lab-title">{{ t.alkalab.lab_title }}</h2>
+        </div>
         <span><b>{{ stats().fps.toFixed(0) }}</b> {{ t.alkalab.hud.fps }}</span>
         <span><b>{{ speed() }}</b> {{ t.alkalab.hud.speed }}</span>
         <span><b>{{ stats().frame }}</b> {{ t.alkalab.hud.frame }}</span>
         <span><b>{{ stats().particles }}</b> {{ t.alkalab.hud.particles }}</span>
+        <p class="alkalab-hint">{{ t.alkalab.hint }}</p>
         <span class="alkalab-status" role="status">{{ statusLabel() }}</span>
       </div>
 
@@ -115,10 +111,6 @@
               <button type="button" (click)="savePng()">{{ t.alkalab.controls.save }}</button>
             </div>
           </div>
-
-          <p class="alkalab-hint">
-            {{ t.alkalab.hint }}
-          </p>
         </div>
 
         <aside class="alkalab-sidebar">
@@ -138,7 +130,10 @@
           </section>
 
           <section class="alkalab-panel">
-            <h2>{{ t.alkalab.panels.elements }}</h2>
+            <h2>
+              {{ t.alkalab.panels.elements }}
+              <span class="lab-count">{{ palette().length }} total</span>
+            </h2>
             <input
               class="alkalab-filter"
               type="search"
@@ -147,6 +142,22 @@
               [attr.aria-label]="t.alkalab.filter_placeholder"
               (input)="setFilter($event)"
             />
+            @if (selected(); as sel) {
+              <div class="lab-current">
+                <span
+                  class="lab-current-swatch"
+                  [style.background]="sel.color"
+                  aria-hidden="true"
+                ></span>
+                <span class="lab-current-text">
+                  <span class="lab-current-name">
+                    <b>{{ sel.name }}</b>
+                    <i>{{ sel.formula }}</i>
+                  </span>
+                  <small>{{ sel.desc }}</small>
+                </span>
+              </div>
+            }
             <div class="alkalab-palette">
               @for (entry of palette(); track entry.id) {
                 <button

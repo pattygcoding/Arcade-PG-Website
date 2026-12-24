@@ -26,126 +26,121 @@
   </header>
 
   <section class="chess-section" aria-labelledby="chess-board-title">
-    <div class="chess-section-head">
-      <div>
-        <span class="chess-section-label">{{ t.chess.section_label }}</span>
-        <h2 id="chess-board-title">{{ t.chess.board_title }}</h2>
-      </div>
-      <span class="chess-status-line" role="status">{{ message() }}</span>
-    </div>
+    <h2 id="chess-board-title" class="sr-only">{{ t.chess.board_title }}</h2>
 
     <div class="chess-layout">
-      <div class="chess-stage">
-        <div class="chess-board" role="grid" [attr.aria-label]="t.chess.board_aria">
-          @for (square of squares(); track square.name) {
-            <div
-              class="chess-square"
-              [class.is-light]="square.isLight"
-              [class.is-dark]="!square.isLight"
-              [class.is-last]="square.isLast"
-              [class.is-selected]="square.isSelected"
-              [class.is-check]="square.isCheck"
-              [class.is-playable]="square.letter !== '.' && isHumanTurn()"
-              [attr.data-square]="square.name"
-              [attr.aria-label]="square.label"
-              role="gridcell"
-              (click)="onSquare(square.name)"
-            >
-              @if (square.letter !== '.') {
-                <span
-                  class="chess-piece"
-                  [class.is-white]="square.letter === square.letter.toUpperCase()"
-                  [class.is-black]="square.letter !== square.letter.toUpperCase()"
-                  [attr.data-lines]="lines[square.letter.toUpperCase()]"
-                  aria-hidden="true"
-                  >{{ glyphs[square.letter.toUpperCase()] }}</span
-                >
-              }
-              @if (square.isTarget) {
-                <span class="chess-target" aria-hidden="true"></span>
-              }
-              @if (square.isCapture) {
-                <span class="chess-target is-capture" aria-hidden="true"></span>
-              }
-              @if (square.fileLabel) {
-                <span class="chess-coord is-file" aria-hidden="true">{{ square.fileLabel }}</span>
-              }
-              @if (square.rankLabel) {
-                <span class="chess-coord" aria-hidden="true">{{ square.rankLabel }}</span>
-              }
-            </div>
-          }
-        </div>
+      <div class="chess-frame">
+        <div class="chess-boardwrap">
+          <div
+            class="chess-eval"
+            role="img"
+            [attr.aria-label]="t.chess.stats.score + ' ' + evalLabel()"
+          >
+            <span [style.height.%]="evalShare()"></span>
+          </div>
 
-        <!-- The promotion chooser: a real button per piece, so it works with a
-             keyboard and a screen reader too. -->
-        <div
-          class="chess-promotion"
-          [hidden]="!promotion()"
-          role="dialog"
-          [attr.aria-label]="t.chess.controls.promote"
-        >
-          @if (promotion()) {
-            <div class="chess-promotion-picker">
-              @for (piece of promotionPieces; track piece) {
-                <button
-                  type="button"
-                  [attr.data-lines]="lines[piece.toUpperCase()]"
-                  [attr.aria-label]="t.chess.controls.promote + ' ' + piece.toUpperCase()"
-                  (click)="choosePromotion(piece)"
-                >
-                  {{ glyphs[piece.toUpperCase()] }}
+          <div class="chess-ranks" aria-hidden="true">
+            @for (label of rankRail(); track $index) {
+              <span>{{ label }}</span>
+            }
+          </div>
+
+          <div class="chess-board" role="grid" [attr.aria-label]="t.chess.board_aria">
+            @for (square of squares(); track square.name) {
+              <div
+                class="chess-square"
+                [class.is-light]="square.isLight"
+                [class.is-dark]="!square.isLight"
+                [class.is-last]="square.isLast"
+                [class.is-selected]="square.isSelected"
+                [class.is-check]="square.isCheck"
+                [class.is-playable]="square.letter !== '.' && isHumanTurn()"
+                [attr.data-square]="square.name"
+                [attr.aria-label]="square.label"
+                role="gridcell"
+                (click)="onSquare(square.name)"
+              >
+                @if (square.letter !== '.') {
+                  <span
+                    class="chess-piece"
+                    [class.is-white]="square.letter === square.letter.toUpperCase()"
+                    [class.is-black]="square.letter !== square.letter.toUpperCase()"
+                    [attr.data-lines]="lines[square.letter.toUpperCase()]"
+                    aria-hidden="true"
+                    >{{ glyphs[square.letter.toUpperCase()] }}</span
+                  >
+                }
+                @if (square.isTarget) {
+                  <span class="chess-target" aria-hidden="true"></span>
+                }
+                @if (square.isCapture) {
+                  <span class="chess-target is-capture" aria-hidden="true"></span>
+                }
+                @if (square.fileLabel) {
+                  <span class="chess-coord is-file" aria-hidden="true">{{ square.fileLabel }}</span>
+                }
+                @if (square.rankLabel) {
+                  <span class="chess-coord" aria-hidden="true">{{ square.rankLabel }}</span>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="chess-files" aria-hidden="true">
+            @for (label of fileRail(); track $index) {
+              <span>{{ label }}</span>
+            }
+          </div>
+
+          <!-- The promotion chooser: a real button per piece, so it works with a
+               keyboard and a screen reader too. -->
+          <div
+            class="chess-promotion"
+            [hidden]="!promotion()"
+            role="dialog"
+            [attr.aria-label]="t.chess.controls.promote"
+          >
+            @if (promotion()) {
+              <div class="chess-promotion-picker">
+                @for (piece of promotionPieces; track piece) {
+                  <button
+                    type="button"
+                    [attr.data-lines]="lines[piece.toUpperCase()]"
+                    [attr.aria-label]="t.chess.controls.promote + ' ' + piece.toUpperCase()"
+                    (click)="choosePromotion(piece)"
+                  >
+                    {{ glyphs[piece.toUpperCase()] }}
+                  </button>
+                }
+                <button type="button" (click)="cancelPromotion()">
+                  {{ t.chess.controls.cancel }}
                 </button>
-              }
-              <button type="button" (click)="cancelPromotion()">
-                {{ t.chess.controls.cancel }}
-              </button>
-            </div>
-          }
-        </div>
-
-        <div class="chess-eval" role="img" [attr.aria-label]="t.chess.stats.score + ' ' + evalLabel()">
-          <span [style.width.%]="evalShare()"></span>
-        </div>
-
-        <div class="chess-controls">
-          <button type="button" class="is-primary" (click)="newGame()">
-            {{ t.chess.controls.new_game }}
-          </button>
-          <button type="button" (click)="takeBack()">{{ t.chess.controls.take_back }}</button>
-          <button type="button" (click)="flip()">{{ t.chess.controls.flip }}</button>
-        </div>
-        <div class="chess-controls chess-perft-controls">
-          <label for="chess-level">{{ t.chess.controls.level }}</label>
-          <select id="chess-level" [value]="level()" (change)="onLevel($event)">
-            <option value="0">{{ t.chess.levels.casual }}</option>
-            <option value="1">{{ t.chess.levels.club }}</option>
-            <option value="2">{{ t.chess.levels.strong }}</option>
-          </select>
-          <label for="chess-side">{{ t.chess.controls.you_play }}</label>
-          <select id="chess-side" [value]="humanSide()" (change)="onSide($event)">
-            <option value="white">{{ t.chess.white }}</option>
-            <option value="black">{{ t.chess.black }}</option>
-            <option value="none">{{ t.chess.controls.both }}</option>
-          </select>
+              </div>
+            }
+          </div>
         </div>
       </div>
 
-      <div class="chess-sidebar">
-        <div class="chess-panel">
-          <h3>{{ t.chess.panels.engine }}</h3>
+      <aside class="chess-rail">
+        <div class="chess-status">
+          <span class="chess-dot" aria-hidden="true"></span>
+          <span class="chess-status-line" role="status">{{ message() }}</span>
+          <span class="chess-turn">{{ turnLabel() }}</span>
+        </div>
+
+        <section class="chess-block chess-evalblock">
+          <div class="chess-label-row">
+            <span class="chess-label">{{ t.chess.rail.evaluation }}</span>
+            <span class="chess-label-meta">{{ t.chess.rail.runtime }}</span>
+          </div>
+          <div class="chess-evalrow">
+            <span class="chess-score">{{ scoreText() }}</span>
+            <span class="chess-score-unit">{{ t.chess.rail.from_white }}</span>
+          </div>
           <dl class="chess-stats">
-            <div>
-              <dt>{{ t.chess.stats.turn }}</dt>
-              <dd>{{ state().side === 'white' ? t.chess.white : t.chess.black }}</dd>
-            </div>
             <div>
               <dt>{{ t.chess.stats.depth }}</dt>
               <dd>{{ stats()?.depth ?? '—' }}</dd>
-            </div>
-            <div>
-              <dt>{{ t.chess.stats.score }}</dt>
-              <dd>{{ evalLabel() }}</dd>
             </div>
             <div>
               <dt>{{ t.chess.stats.nodes }}</dt>
@@ -157,10 +152,13 @@
             </div>
           </dl>
           <p class="chess-note">{{ pvText() }}</p>
-        </div>
+        </section>
 
-        <div class="chess-panel">
-          <h3>{{ t.chess.panels.moves }}</h3>
+        <section class="chess-block chess-movesblock">
+          <div class="chess-label-row">
+            <span class="chess-label">{{ t.chess.rail.moves }}</span>
+            <span class="chess-label-meta">{{ playedLabel() }}</span>
+          </div>
           <ol class="chess-moves">
             @for (row of moveRows(); track row.number) {
               <li>
@@ -176,10 +174,45 @@
               </li>
             }
           </ol>
-        </div>
+        </section>
 
-        <div class="chess-panel">
-          <h3>{{ t.chess.panels.check }}</h3>
+        <section class="chess-block chess-tools">
+          <div class="chess-controls chess-actions-row">
+            <button type="button" class="is-primary" (click)="newGame()">
+              {{ t.chess.controls.new_game }}
+            </button>
+            <button type="button" (click)="takeBack()">{{ t.chess.controls.take_back }}</button>
+            <button type="button" (click)="flip()">{{ t.chess.controls.flip }}</button>
+          </div>
+          <div class="chess-controls chess-settings">
+            <div class="chess-field">
+              <label for="chess-level">{{ t.chess.controls.level }}</label>
+              <select id="chess-level" [value]="level()" (change)="onLevel($event)">
+                <option value="0">{{ t.chess.levels.casual }}</option>
+                <option value="1">{{ t.chess.levels.club }}</option>
+                <option value="2">{{ t.chess.levels.strong }}</option>
+              </select>
+            </div>
+            <div class="chess-field">
+              <label for="chess-side">{{ t.chess.controls.you_play }}</label>
+              <select id="chess-side" [value]="humanSide()" (change)="onSide($event)">
+                <option value="white">{{ t.chess.white }}</option>
+                <option value="black">{{ t.chess.black }}</option>
+                <option value="none">{{ t.chess.controls.both }}</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="chess-block chess-perftblock">
+          <div class="chess-perft-head">
+            <span class="chess-label">{{ t.chess.panels.check }}</span>
+            <div class="chess-controls chess-perft-controls">
+              <button type="button" [disabled]="perftRunning()" (click)="runPerft()">
+                {{ perftRunning() ? t.chess.perft.running : t.chess.perft.run }}
+              </button>
+            </div>
+          </div>
           <table class="chess-perft">
             <thead>
               <tr>
@@ -204,15 +237,9 @@
               }
             </tbody>
           </table>
-          <div class="chess-controls chess-perft-controls">
-            <button type="button" [disabled]="perftRunning()" (click)="runPerft()">
-              {{ perftRunning() ? t.chess.perft.running : t.chess.perft.run }}
-            </button>
-          </div>
           <p class="chess-note">{{ t.chess.perft.note }}</p>
-        </div>
-      </div>
-
+        </section>
+      </aside>
     </div>
   </section>
 </main>
