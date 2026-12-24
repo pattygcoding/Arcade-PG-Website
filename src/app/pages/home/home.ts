@@ -92,5 +92,4 @@ export class Home {
   protected readonly games = GAME_CARDS;
   protected readonly featured = GAME_CARDS.find(({ route }) => route === FEATURED_ROUTE)!;
   protected readonly featuredPreview = FEATURED_PREVIEW;
-  protected readonly cabinetCount = GAME_CARDS.length.toString().padStart(2, '0');
 }
