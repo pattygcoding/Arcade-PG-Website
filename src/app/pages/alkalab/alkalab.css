@@ -1,77 +1,193 @@
-/* Alkalab - a powder-sand chemistry lab embedded in the arcade.
-   Ported from the portfolio's Alkalab.css: colours pull from this site's
-   token aliases (so the workbench follows the light/dark theme) and the fonts
-   now follow this site (Geologica for all text (mono only for code)). */
+/* Alkalab - round 2 "lab bench": one instrument frame, no nested cards. */
 
 :host {
   display: block;
   flex: 1 1 auto;
 }
 
-/* The live repository and the archived Rust implementation, in one wrapping row.
-   The buttons' own top margin is turned off, so the row owns the spacing. */
-.alkalab-repo-actions {
-  --repo-button-offset: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 20px;
-}
-
-@media (max-width: 767px) {
-  .alkalab-repo-actions {
-    margin-top: 20px;
-  }
-}
-
-/* The lab is an instrument: it stays dark in both themes so the chamber reads
-   the same way against the galaxy page, and its accent is the permanent mint
-   (not the theme accent, which is too dark for text on the dark panel). */
 .alkalab-page {
-  --alkalab-chrome: #17191d;
-  --alkalab-panel: #101216;
+  --alkalab-chrome: #14171c;
+  --alkalab-panel: #101317;
   --alkalab-sunken: #05070b;
   --alkalab-muted: #9ca3af;
-  --alkalab-divider: #3b4048;
+  --alkalab-divider: #2b3138;
   --alkalab-accent: #8decc4;
 }
 
-/* Bring the chamber above the fold on this page only. */
+.alkalab-page.portfolio-shell {
+  width: min(1304px, calc(100% - 144px));
+  padding: 16px 0 26px;
+}
+
+/* ---- Compact masthead: title | brief | repo text links ---- */
+
+.alkalab-page .page-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 40px;
+  row-gap: 12px;
+  align-items: center;
+  padding-bottom: 0;
+}
+
+.alkalab-page .page-eyebrow {
+  grid-column: 1 / -1;
+  padding-bottom: 10px;
+  font-size: 0.68rem;
+}
+
+.alkalab-page .page-eyebrow .eyebrow-tech {
+  font-size: 0.68rem;
+}
+
 .alkalab-page .page-heading h1 {
-  margin: 18px 0 14px;
-  font-size: 3.25rem;
-}
-.alkalab-page .page-heading p {
-  max-width: 900px;
-}
-
-.alkalab-section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 34px 0 14px;
-}
-
-.alkalab-section-label {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--page-accent-text);
-  font: 700 0.7rem var(--font-sans);
-}
-
-.alkalab-section-head h2 {
+  grid-column: 1;
   margin: 0;
+  max-width: none;
+  font-size: 3.4rem;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.alkalab-page .page-heading p {
+  grid-column: 2;
+  max-width: 620px;
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 0.82rem;
+  line-height: 1.62;
+}
+
+.alkalab-repo-actions {
+  grid-column: 3;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 22px;
+  margin: 0;
+}
+
+.alkalab-repo-actions ::ng-deep .repo-button,
+.alkalab-repo-actions ::ng-deep .repo-button--secondary {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--page-muted);
+  gap: 0;
+}
+
+.alkalab-repo-actions ::ng-deep .repo-button:hover,
+.alkalab-repo-actions ::ng-deep .repo-button:focus-visible {
+  background: transparent;
   color: var(--text-color);
-  font: 700 1.5rem/1.25 'Geologica', sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.alkalab-repo-actions ::ng-deep .repo-button__icon,
+.alkalab-repo-actions ::ng-deep .repo-button__path {
+  display: none;
+}
+
+.alkalab-repo-actions ::ng-deep .repo-button__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.alkalab-repo-actions ::ng-deep .repo-button__arrow {
+  margin-left: 6px;
+  color: var(--page-accent-text);
+  font-size: 1rem;
+}
+
+/* ---- Bench frame ---- */
+
+.alkalab-section {
+  margin-top: 14px;
+}
+
+.alkalab-lab {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--alkalab-divider);
+  border-radius: 4px;
+  background: #0c0f13;
+  color: #f5f7fa;
+}
+
+/* Instrument bar: chamber title, stats, hint, state */
+.alkalab-hud {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 16px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--alkalab-divider);
+  background: var(--alkalab-chrome);
+  color: #a3abb8;
+  font: 500 0.72rem/1 'Geologica', sans-serif;
+  white-space: nowrap;
+}
+
+.lab-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  align-self: center;
+  height: 24px;
+  margin-right: 10px;
+  padding-right: 16px;
+  border-right: 1px solid var(--alkalab-divider);
+}
+
+.lab-title .alkalab-section-label {
+  margin: 0;
+  color: var(--alkalab-accent);
+  font: 700 0.63rem/1 'Geologica', sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lab-title h2 {
+  margin: 0;
+  color: #f2f4f6;
+  font: 700 0.95rem/1 'Geologica', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.alkalab-hud b {
+  display: inline-block;
+  min-width: 3.2ch;
+  color: var(--alkalab-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.alkalab-hint {
+  margin: 0 0 0 auto;
+  color: #7d8695;
+  font-size: 0.68rem;
+  letter-spacing: 0.01em;
 }
 
 .alkalab-status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--alkalab-muted);
-  font: 600 0.72rem 'Geologica', sans-serif;
+  margin-left: 0;
+  padding-left: 16px;
+  border-left: 1px solid var(--alkalab-divider);
+  height: 24px;
+  color: #cbd2db;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
 }
 
 .alkalab-status::before {
@@ -82,62 +198,28 @@
   background: var(--alkalab-accent);
 }
 
-.alkalab-lab {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--alkalab-divider);
-  border-radius: 6px;
-  background: var(--alkalab-panel);
-  color: #f5f7fa;
-}
-
-.alkalab-hud {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 20px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-bottom: 1px solid var(--alkalab-divider);
-  background: var(--alkalab-chrome);
-  color: var(--alkalab-muted);
-  font: 0.72rem var(--font-sans);
-}
-
-.alkalab-hud b {
-  display: inline-block;
-  min-width: 3.5ch;
-  color: var(--alkalab-accent);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-.alkalab-hud .alkalab-status {
-  margin-left: auto;
-}
-
+/* Workspace: chamber left, rail right, one shared frame */
 .alkalab-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem);
-  gap: 14px;
-  padding: 14px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 412px;
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
 }
 
 .alkalab-stage {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
+  padding: 12px;
 }
 
 .alkalab-canvas-frame {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--alkalab-divider);
-  border-radius: 6px;
+  border: 1px solid #262c33;
+  border-radius: 3px;
   background: var(--alkalab-sunken);
 }
 
@@ -147,8 +229,8 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  color: var(--alkalab-muted);
-  font: 0.95rem 'Geologica', sans-serif;
+  color: #8f98a6;
+  font: 0.86rem 'Geologica', sans-serif;
   text-align: center;
   pointer-events: none;
 }
@@ -168,80 +250,59 @@
   outline-offset: -2px;
 }
 
+/* Dock: primary action left, tool fields right */
 .alkalab-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 10px 16px;
-  padding: 10px 12px;
+  gap: 5px;
+  min-height: 50px;
+  padding: 6px 10px;
   border: 1px solid var(--alkalab-divider);
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--alkalab-chrome);
 }
 
-.alkalab-field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--alkalab-muted);
-  font-size: 0.8rem;
-}
-
-.alkalab-field label {
-  color: var(--alkalab-muted);
-  font: 700 0.68rem 'Geologica', sans-serif;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.alkalab-field output {
-  min-width: 1.5rem;
-  color: inherit;
-  font-family: var(--font-sans);
-  text-align: right;
-}
-
-.alkalab-field select {
-  height: 32px;
-  padding: 0 6px;
-  border: 1px solid var(--alkalab-divider);
-  border-radius: 3px;
-  background: var(--alkalab-panel);
-  color: inherit;
-  font: 0.78rem var(--font-sans);
-}
-
-.alkalab-field input[type='range'] {
-  width: 7rem;
-  flex: 1 1 8rem;
-  min-width: 5rem;
-  accent-color: var(--alkalab-accent);
-}
-
-/* Row two by design: the action buttons sit under a hairline instead of
-   wrapping at an arbitrary width. */
 .alkalab-buttons {
   display: flex;
-  flex-basis: 100%;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-top: 10px;
-  border-top: 1px solid var(--alkalab-divider);
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 4px;
+  order: 1;
+  padding: 0;
+  border: 0;
 }
 
 .alkalab-buttons button {
-  min-height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--alkalab-divider);
+  min-height: 34px;
+  padding: 0 8px;
+  border: 1px solid #343b45;
   border-radius: 3px;
   background: transparent;
-  color: inherit;
-  font: 700 0.75rem 'Geologica', sans-serif;
+  color: #dde2e8;
+  font: 600 0.74rem 'Geologica', sans-serif;
+  white-space: nowrap;
 }
 
 .alkalab-buttons button:hover:not(:disabled) {
   border-color: var(--alkalab-accent);
   background: color-mix(in srgb, var(--alkalab-accent) 12%, transparent);
+}
+
+.alkalab-buttons button.is-primary {
+  order: -1;
+  min-width: 80px;
+  min-height: 36px;
+  padding: 0 11px;
+  border-color: var(--alkalab-accent);
+  background: var(--alkalab-accent);
+  color: #05070c;
+  font: 700 0.8rem 'Geologica', sans-serif;
+}
+
+.alkalab-buttons button.is-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--alkalab-accent) 88%, #000);
+  border-color: color-mix(in srgb, var(--alkalab-accent) 88%, #000);
 }
 
 .alkalab-buttons button.active {
@@ -250,120 +311,247 @@
   color: #05070c;
 }
 
-.alkalab-buttons button.is-primary {
-  border-color: var(--alkalab-accent);
-  background: var(--alkalab-accent);
-  color: #05070c;
-}
-
-.alkalab-buttons button.is-primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--alkalab-accent) 88%, #000);
-  border-color: color-mix(in srgb, var(--alkalab-accent) 88%, #000);
-}
-
 .alkalab-buttons button:disabled {
   opacity: 0.45;
 }
 
-.alkalab-hint {
-  margin: 0;
-  color: var(--alkalab-muted);
-  font-size: 0.78rem;
+.alkalab-field {
+  display: flex;
+  align-items: center;
+  order: 2;
+  gap: 5px;
+  color: #a3abb8;
+  font-size: 0.72rem;
 }
+
+.alkalab-field:first-of-type {
+  margin-left: auto;
+  padding-left: 14px;
+  border-left: 1px solid var(--alkalab-divider);
+}
+
+.alkalab-field + .alkalab-field {
+  padding-left: 11px;
+  border-left: 1px solid #262c33;
+}
+
+.alkalab-field label {
+  color: #8a93a1;
+  font: 700 0.62rem 'Geologica', sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.alkalab-field output {
+  min-width: 1.5rem;
+  color: inherit;
+  font-family: 'Geologica', sans-serif;
+  text-align: right;
+}
+
+.alkalab-field select {
+  height: 30px;
+  padding: 0 1px 0 4px;
+  border: 1px solid #343b45;
+  border-radius: 3px;
+  background: #0c0f13;
+  color: #dde2e8;
+  font: 0.72rem 'Geologica', sans-serif;
+}
+
+.alkalab-field input[type='range'] {
+  width: 58px;
+  flex: 0 0 58px;
+  min-width: 0;
+  accent-color: var(--alkalab-accent);
+}
+
+/* ---- Rail ---- */
 
 .alkalab-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
+  height: 0;
+  min-height: 100%;
   min-width: 0;
+  overflow: hidden;
+  padding: 12px 14px 10px;
+  border-left: 1px solid var(--alkalab-divider);
+  background: var(--alkalab-panel);
 }
 
-.alkalab-panel {
-  padding: 12px 14px;
-  border: 1px solid var(--alkalab-divider);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--alkalab-panel) 86%, var(--alkalab-chrome));
+.alkalab-sidebar .alkalab-panel {
+  padding: 0 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
-.alkalab-panel h2 {
-  margin: 0 0 10px;
-  color: var(--alkalab-muted);
-  font: 700 0.72rem 'Geologica', sans-serif;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.alkalab-sidebar .alkalab-panel + .alkalab-panel {
+  padding-top: 12px;
+  border-top: 1px solid #262c33;
 }
 
-.alkalab-filter {
-  width: 100%;
-  height: 32px;
-  margin-bottom: 8px;
-  padding: 0 9px;
-  border: 1px solid var(--alkalab-divider);
-  border-radius: 3px;
-  background: var(--alkalab-chrome);
-  color: inherit;
-  font: 0.78rem var(--font-sans);
+.alkalab-sidebar .alkalab-panel h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 9px;
+  color: #939cab;
+  font: 700 0.63rem/1 'Geologica', sans-serif;
+  letter-spacing: 0.16em;
 }
 
-.alkalab-filter::placeholder {
-  color: var(--alkalab-muted);
+.lab-count {
+  color: #7d8695;
+  font: 500 0.64rem/1 'Geologica', sans-serif;
+  letter-spacing: 0.02em;
 }
 
 .alkalab-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .alkalab-presets button {
-  padding: 5px 10px;
-  border: 1px solid var(--alkalab-divider);
+  height: 34px;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 1px solid #2f363f;
   border-radius: 3px;
-  background: transparent;
-  color: inherit;
-  font: 700 0.72rem 'Geologica', sans-serif;
+  background: #0c0f13;
+  color: #dde2e8;
+  font: 600 0.74rem 'Geologica', sans-serif;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .alkalab-presets button:hover {
   border-color: var(--alkalab-accent);
-  background: color-mix(in srgb, var(--alkalab-accent) 12%, transparent);
+  background: color-mix(in srgb, var(--alkalab-accent) 10%, #0c0f13);
+}
+
+/* Materials */
+.alkalab-filter {
+  width: 100%;
+  height: 32px;
+  margin-bottom: 8px;
+  padding: 0 10px;
+  border: 1px solid #2f363f;
+  border-radius: 3px;
+  background: #0c0f13;
+  color: #f2f4f6;
+  font: 0.76rem 'Geologica', sans-serif;
+}
+
+.alkalab-filter::placeholder {
+  color: #7d8695;
+}
+
+.lab-current {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  border: 1px solid #2f363f;
+  border-radius: 3px;
+  background: #171b21;
+}
+
+.lab-current-swatch {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+}
+
+.lab-current-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lab-current-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #f2f4f6;
+  font: 700 0.82rem/1 'Geologica', sans-serif;
+}
+
+.lab-current-name b {
+  font-weight: 700;
+}
+
+.lab-current-name i {
+  color: var(--alkalab-accent);
+  font: 700 0.66rem/1 'Geologica', sans-serif;
+  font-style: normal;
+}
+
+.lab-current-text small {
+  overflow: hidden;
+  color: #98a1af;
+  font: 400 0.66rem/1.35 'Geologica', sans-serif;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.alkalab-sidebar .alkalab-panel:nth-of-type(2) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: 10px;
 }
 
 .alkalab-palette {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
-  gap: 4px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 4px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  padding-right: 4px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(#000 calc(100% - 16px), transparent 100%);
 }
 
 .alkalab-element {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 30px;
-  padding: 5px 7px;
-  border: 1px solid var(--alkalab-divider);
-  border-radius: 3px;
+  gap: 7px;
+  min-height: 28px;
+  padding: 2px 6px 2px 5px;
+  border: 0;
+  border-radius: 2px;
   background: transparent;
-  color: inherit;
-  font: 0.75rem 'Geologica', sans-serif;
+  color: #e3e7ec;
+  font: 0.72rem 'Geologica', sans-serif;
   text-align: left;
 }
 
 .alkalab-element:hover {
-  border-color: var(--alkalab-accent);
+  background: rgba(141, 235, 196, 0.08);
 }
 
 .alkalab-element.is-selected {
-  border-color: var(--alkalab-accent);
-  background: color-mix(in srgb, var(--alkalab-accent) 16%, transparent);
+  background: rgba(141, 235, 196, 0.16);
+  color: #f2f4f6;
 }
 
 .alkalab-swatch {
-  width: 14px;
-  height: 14px;
+  width: 11px;
+  height: 11px;
   flex: 0 0 auto;
-  border: 1px solid rgba(0, 0, 0, 0.4);
-  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 1px;
 }
 
 .alkalab-element-name {
@@ -375,8 +563,8 @@
 
 .alkalab-formula {
   margin-left: auto;
-  color: var(--alkalab-muted);
-  font: 0.66rem var(--font-sans);
+  color: #7d8695;
+  font: 0.62rem 'Geologica', sans-serif;
   white-space: nowrap;
 }
 
@@ -384,59 +572,75 @@
   color: var(--alkalab-accent);
 }
 
+/* Reaction log pinned to the rail foot */
+.alkalab-sidebar .alkalab-panel:last-child {
+  flex: none;
+  padding-bottom: 0;
+}
+
 .alkalab-log {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  max-height: 11rem;
+  gap: 3px;
+  max-height: 46px;
   margin: 0;
   padding: 0;
-  overflow: auto;
-  font: 0.72rem/1.5 'Geologica', sans-serif;
+  overflow: hidden;
+  font: 0.7rem/1.5 'Geologica', sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
 .alkalab-log li {
-  color: inherit;
+  overflow: hidden;
+  color: #dde2e8;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .alkalab-log li b {
+  margin-left: 4px;
   color: var(--alkalab-accent);
   font-weight: 600;
 }
 
 .alkalab-log-empty {
-  color: var(--alkalab-muted) !important;
+  color: #98a1af !important;
 }
 
-/* "How it works" spans the full width under the lab, in two columns, so the
-   chamber stays the single focal column and no dead panel space is left. */
+/* How it works, below the bench */
 .alkalab-notes-panel {
-  margin-top: 14px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--alkalab-divider);
+  border-radius: 4px;
+  background: #0c0f13;
+}
+
+.alkalab-notes-panel h2 {
+  margin: 0 0 10px;
+  color: #939cab;
+  font: 700 0.63rem/1 'Geologica', sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .alkalab-notes {
+  columns: 3;
+  column-gap: 36px;
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--alkalab-muted);
-  font-size: 0.78rem;
-  line-height: 1.6;
+  color: #98a1af;
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.alkalab-notes li {
+  break-inside: avoid;
 }
 
 .alkalab-notes li + li {
   margin-top: 8px;
-}
-
-@media (min-width: 900px) {
-  .alkalab-notes {
-    columns: 2;
-    column-gap: 40px;
-  }
-
-  .alkalab-notes li {
-    break-inside: avoid;
-  }
 }
 
 .alkalab-notes li {
@@ -452,8 +656,98 @@
 }
 
 @media (max-width: 1080px) {
+  .alkalab-page.portfolio-shell {
+    width: calc(100% - 96px);
+  }
+
   .alkalab-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .alkalab-sidebar {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px solid var(--alkalab-divider);
+  }
+
+  .alkalab-palette {
+    flex: none;
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 760px) {
+  .alkalab-page.portfolio-shell {
+    width: calc(100% - 32px);
+    padding: 12px 0 22px;
+  }
+
+  .alkalab-page .page-heading {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .alkalab-page .page-heading h1 {
+    grid-column: 1;
+    font-size: 2.6rem;
+  }
+
+  .alkalab-page .page-heading p {
+    grid-column: 1;
+    font-size: 0.8rem;
+  }
+
+  .alkalab-repo-actions {
+    grid-column: 1;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .alkalab-hud {
+    flex-wrap: wrap;
+    white-space: normal;
+    gap: 5px 12px;
+    padding: 9px 12px;
+  }
+
+  .lab-title {
+    flex-basis: 100%;
+    height: auto;
+    margin: 0 0 3px;
+    padding: 0;
+    border: 0;
+  }
+
+  .alkalab-hint {
+    display: none;
+  }
+
+  .alkalab-hud .alkalab-status {
+    margin-left: auto;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .alkalab-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .alkalab-buttons {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  .alkalab-field:first-of-type {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .alkalab-notes {
+    columns: 1;
   }
 }
 
@@ -464,23 +758,3 @@
     min-height: 40px;
   }
 }
-
-@media (max-width: 575.98px) {
-  .alkalab-page .page-heading h1 {
-    font-size: 2.5rem;
-  }
-
-  .alkalab-section-head {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .alkalab-field input[type='range'] {
-    width: 5rem;
-  }
-
-  .alkalab-hud .alkalab-status {
-    margin-left: 0;
-  }
-}
-

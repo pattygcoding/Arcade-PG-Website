@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed } from '@angular/core';
 import { RepoButton } from '../../components/repo-button/repo-button';
-import { strings } from '../../i18n/i18n';
+import { format, strings } from '../../i18n/i18n';
 import { RubikControls } from './rubik-controls';
 import { RubikCubeState } from './rubik-cube-state';
 import { RubikCubeView } from './rubik-cube-view';
@@ -37,8 +37,26 @@ export class Rubik implements OnInit {
   /** One state object for the whole page; the components share it. */
   protected readonly cube = new RubikCubeState();
 
-  /** The engine's state, for the pill beside the section heading. */
+  /** The engine's state, for the status line beside the heading. */
   protected readonly statusLabel = computed(() => this.t.rubik.status[this.cube.status()]);
+
+  /** Engine version and table size, shown in the studio's bottom rail. */
+  protected readonly engineLabel = computed(() => {
+    const cube = this.cube;
+    if (!cube.solverVersion()) return this.t.rubik.meta.no_solver;
+    const tables = cube.tableBytes();
+    if (!tables) return cube.solverVersion();
+    return `${cube.solverVersion()} - ${format(this.t.rubik.meta.tables, {
+      mb: (tables / 1024 / 1024).toFixed(1),
+    })}`;
+  });
+
+  /** One sentence about where the cube stands, shown in the studio's bottom rail. */
+  protected readonly stateLabel = computed(() => {
+    const cube = this.cube;
+    if (cube.isPaintedSolved()) return this.t.rubik.meta.solved;
+    return cube.isSolvable() ? this.t.rubik.meta.ready : this.t.rubik.meta.attention;
+  });
 
   ngOnInit(): void {
     void this.cube.init();

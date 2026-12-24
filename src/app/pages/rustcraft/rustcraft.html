@@ -1,123 +1,130 @@
 <main class="rustcraft-page portfolio-shell">
-  <header class="page-heading">
-    <div class="page-eyebrow">
-      <span>{{ t.rustcraft.title }}</span>
-      <span class="eyebrow-tech">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="1em"
-          height="1em"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        ><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /></svg>
-        {{ t.rustcraft.kicker }}
-      </span>
+  <div class="page-eyebrow">
+    <span>{{ t.rustcraft.title }}</span>
+    <span class="eyebrow-tech">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="1em"
+        height="1em"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      ><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /></svg>
+      {{ t.rustcraft.kicker }}
+    </span>
+  </div>
+
+  <div class="rc-hero">
+    <div class="rc-rail">
+      <h1>{{ t.rustcraft.title }}</h1>
+      <p>{{ t.rustcraft.description }}</p>
+      <app-repo-button [href]="repo" />
     </div>
-    <h1>{{ t.rustcraft.title }}</h1>
-    <p>{{ t.rustcraft.description }}</p>
-    <app-repo-button [href]="repo" />
-  </header>
 
-  <section class="rustcraft-section" aria-labelledby="rustcraft-gallery-title">
-    <h2 id="rustcraft-gallery-title" class="sr-only">{{ t.rustcraft.gallery.label }}</h2>
+    <section class="rustcraft-section rc-gallery" aria-labelledby="rustcraft-gallery-title">
+      <h2 id="rustcraft-gallery-title" class="sr-only">{{ t.rustcraft.gallery.label }}</h2>
 
-    <!-- A single track translates by one viewport width per slide, so adding a
-         PNG and a matching entry to `shots` is all it takes to grow the set. -->
-    <div
-      class="rustcraft-carousel"
-      role="group"
-      [attr.aria-roledescription]="t.rustcraft.gallery.roledescription"
-      [attr.aria-label]="t.rustcraft.gallery.title"
-      tabindex="0"
-      (keydown)="onKeydown($event)"
-      (pointerdown)="onPointerDown($event)"
-      (pointerup)="onPointerUp($event)"
-      (pointercancel)="onPointerUp($event)"
-    >
-      <div class="rustcraft-viewport">
-        <ul class="rustcraft-track" [style.transform]="'translateX(' + -index() * 100 + '%)'">
-          @for (shot of shots; track shot.src; let i = $index) {
-            <li class="rustcraft-slide" [attr.aria-hidden]="index() !== i">
-              <figure class="rustcraft-slide__figure">
-                <img
-                  class="rustcraft-slide__img"
-                  [src]="shot.src"
-                  [attr.alt]="shot.alt"
-                  [attr.loading]="i === 0 ? 'eager' : 'lazy'"
-                  decoding="async"
-                />
-                <figcaption class="rustcraft-slide__caption">{{ shot.caption }}</figcaption>
-              </figure>
-            </li>
-          }
-        </ul>
+      <!-- A single track translates by one viewport width per slide, so adding a
+           PNG and a matching entry to `shots` is all it takes to grow the set. -->
+      <div
+        class="rustcraft-carousel"
+        role="group"
+        [attr.aria-roledescription]="t.rustcraft.gallery.roledescription"
+        [attr.aria-label]="t.rustcraft.gallery.title"
+        tabindex="0"
+        (keydown)="onKeydown($event)"
+        (pointerdown)="onPointerDown($event)"
+        (pointerup)="onPointerUp($event)"
+        (pointercancel)="onPointerUp($event)"
+      >
+        <div class="rustcraft-viewport">
+          <ul class="rustcraft-track" [style.transform]="'translateX(' + -index() * 100 + '%)'">
+            @for (shot of shots; track shot.src; let i = $index) {
+              <li class="rustcraft-slide" [attr.aria-hidden]="index() !== i">
+                <figure class="rustcraft-slide__figure">
+                  <img
+                    class="rustcraft-slide__img"
+                    [src]="shot.src"
+                    [attr.alt]="shot.alt"
+                    [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+                    decoding="async"
+                  />
+                </figure>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="rustcraft-carousel__bar">
+          <ul class="rustcraft-carousel__dots">
+            @for (shot of shots; track shot.src; let i = $index) {
+              <li>
+                <button
+                  type="button"
+                  class="rustcraft-dot"
+                  [class.is-active]="index() === i"
+                  [attr.aria-label]="dotLabel(i)"
+                  [attr.aria-current]="index() === i ? 'true' : null"
+                  (click)="goTo(i)"
+                >
+                  <img [src]="shot.src" alt="" aria-hidden="true" />
+                </button>
+              </li>
+            }
+          </ul>
+
+          <div class="rc-caption">
+            <p class="rustcraft-carousel__status" aria-live="polite">{{ slideStatus() }}</p>
+            <p class="rc-caption__text" aria-live="polite">{{ shots[index()].caption }}</p>
+          </div>
+
+          <button
+            type="button"
+            class="rustcraft-carousel__nav"
+            [attr.aria-label]="t.rustcraft.gallery.prev"
+            (click)="prev()"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="1em"
+              height="1em"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            ><path d="M15 6l-6 6l6 6" /></svg>
+          </button>
+
+          <button
+            type="button"
+            class="rustcraft-carousel__nav"
+            [attr.aria-label]="t.rustcraft.gallery.next"
+            (click)="next()"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="1em"
+              height="1em"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            ><path d="M9 6l6 6l-6 6" /></svg>
+          </button>
+        </div>
       </div>
-
-      <div class="rustcraft-carousel__bar">
-        <button
-          type="button"
-          class="rustcraft-carousel__nav"
-          [attr.aria-label]="t.rustcraft.gallery.prev"
-          (click)="prev()"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="1em"
-            height="1em"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          ><path d="M15 6l-6 6l6 6" /></svg>
-        </button>
-
-        <p class="rustcraft-carousel__status" aria-live="polite">{{ slideStatus() }}</p>
-
-        <ul class="rustcraft-carousel__dots">
-          @for (shot of shots; track shot.src; let i = $index) {
-            <li>
-              <button
-                type="button"
-                class="rustcraft-dot"
-                [class.is-active]="index() === i"
-                [attr.aria-label]="dotLabel(i)"
-                [attr.aria-current]="index() === i ? 'true' : null"
-                (click)="goTo(i)"
-              ></button>
-            </li>
-          }
-        </ul>
-
-        <button
-          type="button"
-          class="rustcraft-carousel__nav"
-          [attr.aria-label]="t.rustcraft.gallery.next"
-          (click)="next()"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="1em"
-            height="1em"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          ><path d="M9 6l6 6l-6 6" /></svg>
-        </button>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <section class="rustcraft-section" aria-labelledby="rustcraft-features-title">
     <div class="rustcraft-section__head">

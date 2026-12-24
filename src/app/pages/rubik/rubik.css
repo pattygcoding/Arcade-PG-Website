@@ -1,109 +1,227 @@
-/* Rubik's Cube solver - the Rust/WebAssembly two-phase engine with its 3D cube,
-   unfolded net and controls.  Ported from the SvelteKit original (one
-   prerendered page) to a lazy route here, re-themed to this site's palette and
-   fonts, and let light mode work by reading the shared theme tokens. */
+/* Rubik's Cube solver - round 2 "Solver Studio": one frame holding stage, dock and net rail. */
 
 :host {
   display: block;
   flex: 1 1 auto;
 }
 
-.rubik-page .page-heading h1 {
-  margin: 20px 0 14px;
-  font-size: clamp(2.5rem, 4.4vw, 3.25rem);
+.rubik-page {
+  padding-top: 20px;
+  padding-bottom: 36px;
 }
+
+/* ---------- 1. Masthead ---------- */
 
 .rubik-page .page-heading {
-  padding-bottom: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 540px;
+  grid-template-rows: auto auto;
+  column-gap: 32px;
+  row-gap: 4px;
+  align-items: end;
+  padding: 0 0 16px;
+  margin: 0;
+  border-bottom: 1px solid rgb(var(--line) / 0.12);
 }
 
-.rubik-section-head {
+.rubik-page .page-eyebrow {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  justify-content: flex-start;
+  margin: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.rubik-page .page-eyebrow > span:first-child {
+  color: var(--page-accent-text, rgb(var(--accent)));
+  font: 700 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rubik-page .page-heading h1 {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 8px 0 0;
+  color: var(--text-color);
+  font-size: 2.6rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.rubik-page .page-heading > p {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  max-width: none;
+  margin: 0 0 2px;
+  color: rgb(var(--fg-muted));
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.rubik-status {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgb(var(--fg-soft));
+  font: 600 0.78rem/1 var(--font-sans);
+}
+
+.rubik-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+}
+
+/* ---------- 2. Studio frame ---------- */
+
+.rubik-section {
+  margin-top: 18px;
+}
+
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: calc(100vh - 218px);
+  min-height: 608px;
+  max-height: 760px;
+  border: 1px solid rgb(var(--line) / 0.16);
+  border-radius: 18px;
+  background: rgb(var(--ink-900) / 0.72);
+  overflow: hidden;
+}
+
+.studio-stage {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(78% 70% at 50% 46%, rgb(var(--accent) / 0.17), transparent 64%),
+    radial-gradient(90% 80% at 50% 108%, rgb(var(--glow-b)), transparent 70%),
+    rgb(var(--ink-950) / 0.35);
+}
+
+.studio-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgb(var(--line) / 0.22) 1px, transparent 1.7px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 0%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 48%, #000 0%, transparent 74%);
+  pointer-events: none;
+}
+
+.studio-stage::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(72%, 540px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgb(var(--line) / 0.14);
+  outline: 1px solid rgb(var(--line) / 0.09);
+  outline-offset: 56px;
+  pointer-events: none;
+}
+
+.studio-stage app-rubik-cube-view {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+}
+
+.rubik-sidebar {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid rgb(var(--line) / 0.12);
+  background: rgb(var(--ink-900) / 0.55);
+  overflow: hidden;
+}
+
+/* ---------- 3. Net rail + engine meta ---------- */
+
+.studio-rail {
+  grid-column: 1 / -1;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin: 18px 0 14px;
+  gap: 24px;
+  padding: 0 22px;
+  border-top: 1px solid rgb(var(--line) / 0.12);
+  background: rgb(var(--ink-950) / 0.45);
 }
 
-/* The repository buttons: the live engine, then the archived Svelte front end it
-   was ported from, in one wrapping row below the tool so they do not push the
-   game down the page. */
+.studio-rail app-rubik-net {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Opening the 2D net lets the studio grow so the net is never squeezed. */
+.studio:has(.net) {
+  height: auto;
+  max-height: none;
+  grid-template-rows: 640px auto;
+}
+
+.studio:has(.net) .studio-stage,
+.studio:has(.net) .rubik-sidebar {
+  height: 640px;
+}
+
+.studio:has(.net) .studio-rail {
+  align-items: flex-start;
+  padding-bottom: 6px;
+}
+
+.studio-rail .meta {
+  flex: none;
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.78rem;
+  color: rgb(var(--fg-muted));
+  white-space: nowrap;
+}
+
+/* ---------- 4. Repo + footer below the studio ---------- */
+
 .rubik-repo-actions {
   --repo-button-offset: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 26px;
-}
-
-@media (max-width: 767px) {
-  .rubik-repo-actions {
-    margin-top: 22px;
-  }
-}
-
-.rubik-section-label {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--page-accent-text);
-  font: 700 0.7rem var(--font-sans);
-}
-
-.rubik-section-head h2 {
-  margin: 0;
-  color: var(--text-color);
-  font: 700 1.5rem/1.25 'Geologica', sans-serif;
-}
-
-.rubik-status {
-  color: var(--page-muted);
-  font: 600 0.8rem 'Geologica', sans-serif;
-}
-
-.rubik-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(20rem, 1fr);
-  gap: 16px;
-  align-items: start;
-}
-
-.rubik-stage {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-
-.rubik-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-
-/* The 3D view fills whatever height the page gives its host element (the canvas
-   inside it is sized by three.js from the container). */
-app-rubik-cube-view {
-  display: block;
-  height: clamp(380px, 52vh, 620px);
+  gap: 12px;
+  margin-top: 18px;
 }
 
 .rubik-footer {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .rubik-footer p {
   margin: 0;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--page-line);
-  background: var(--page-surface);
-  font-size: 0.7rem;
+  color: rgb(var(--fg-muted));
+  font-size: 0.78rem;
   line-height: 1.6;
-  color: var(--page-muted);
 }
 
 .rubik-footer code {
@@ -112,7 +230,7 @@ app-rubik-cube-view {
   background: rgb(var(--ink-950));
   color: rgb(var(--accent));
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
 }
 
 .rubik-pipeline {
@@ -121,7 +239,6 @@ app-rubik-cube-view {
   align-items: center;
   gap: 8px;
   font-family: var(--font-sans);
-  font-size: 0.64rem;
 }
 
 .rubik-pipeline span {
@@ -133,8 +250,62 @@ app-rubik-cube-view {
   font-style: normal;
 }
 
-@media (max-width: 1000px) {
-  .rubik-layout {
+@media (max-width: 1100px) {
+  .studio {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    height: auto;
+    max-height: none;
+  }
+
+  .rubik-sidebar {
+    border-left: 0;
+    border-top: 1px solid rgb(var(--line) / 0.12);
+  }
+
+  .rubik-page .page-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rubik-page .page-heading > p,
+  .rubik-status {
+    grid-column: 1;
+  }
+
+  .rubik-status {
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  .rubik-page .page-heading > p {
+    grid-row: 3;
+    margin-top: 14px;
+    padding-right: 150px;
+  }
+}
+
+@media (max-width: 767px) {
+  .rubik-page {
+    padding-top: 14px;
+  }
+
+  .rubik-page .page-heading > p {
+    padding-right: 0;
+  }
+
+  .studio-rail {
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+
+  .studio-rail .meta {
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    padding-bottom: 12px;
+    white-space: normal;
+  }
+
+  .rubik-repo-actions {
+    margin-top: 22px;
   }
 }

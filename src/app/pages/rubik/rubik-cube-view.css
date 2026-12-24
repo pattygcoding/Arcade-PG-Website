@@ -15,34 +15,31 @@
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 340px;
-  border-radius: 14px;
-  border: 1px solid rgb(var(--line) / 0.1);
-  background:
-    radial-gradient(circle at 30% 20%, rgb(var(--accent) / 0.08), transparent 55%),
-    radial-gradient(circle at 75% 80%, rgb(var(--glow-b) / 0.9), transparent 60%),
-    rgb(var(--ink-900) / 0.6);
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   overflow: hidden;
-}
-
-:host-context(html[data-theme='light']) .cube-view {
-  border-color: rgb(var(--line) / 0.18);
-  background:
-    radial-gradient(circle at 30% 20%, rgb(var(--accent) / 0.14), transparent 55%),
-    radial-gradient(circle at 75% 80%, rgb(var(--glow-b) / 0.9), transparent 60%),
-    rgb(var(--ink-800) / 0.7);
 }
 
 .hint {
   position: absolute;
-  inset: auto auto 12px 12px;
+  inset: auto auto 20px 22px;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
   font-size: 0.78rem;
   line-height: 1.4;
   color: rgb(var(--fg-muted));
   pointer-events: none;
+}
+
+.hint span + span::before {
+  content: '·';
+  margin: 0 8px;
+  color: rgb(var(--fg-dim));
 }
 
 /* Shown when the browser has no WebGL context: the 2D net and the controls below
@@ -62,32 +59,38 @@
 
 .badge {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid rgb(var(--line) / 0.14);
-  background: rgb(var(--ink-900) / 0.8);
-  color: rgb(var(--fg-muted));
-  font-size: 0.74rem;
+  top: 20px;
+  left: 22px;
+  right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: rgb(var(--fg-soft));
+  font: 600 0.82rem/1 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
   pointer-events: none;
 }
 
-.badge.is-solved {
-  border-color: rgb(var(--accent) / 0.5);
-  color: var(--cube-accent-text);
+.badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(var(--fg-muted));
 }
 
-.badge.is-playing {
-  border-color: rgb(var(--line) / 0.5);
-  color: rgb(var(--fg-soft));
+.badge.is-solved::before,
+.badge.is-playing::before {
+  background: rgb(var(--accent));
 }
 
-/* The second Play control: a thumb-sized pill on top of the stage, so phones do
-   not have to scroll past the cube to start the solution.  It is not rendered
-   visibly on wider screens, where the sidebar transport is already in view. */
+/* The second Play control: thumb-sized on top of the stage for phones. */
 .mobile-play {
   position: absolute;
   right: 12px;
@@ -99,9 +102,9 @@
   gap: 7px;
   min-height: 44px;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1px solid rgb(var(--accent) / 0.65);
-  background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--accent) / 0.8));
+  background: rgb(var(--accent));
   color: rgb(var(--on-accent));
   font: 700 0.82rem 'Geologica', sans-serif;
   cursor: pointer;
@@ -117,7 +120,7 @@
 }
 
 .mobile-play:hover:not(:disabled) {
-  background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--accent)));
+  background: color-mix(in srgb, rgb(var(--accent)) 86%, #fff);
 }
 
 .mobile-play:active:not(:disabled) {

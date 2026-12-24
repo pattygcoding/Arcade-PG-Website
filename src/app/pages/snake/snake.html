@@ -19,120 +19,167 @@
       </span>
     </div>
     <h1>{{ t.snake.title }}</h1>
-    <p>
-      {{ t.snake.description }}
-    </p>
+    <p>{{ t.snake.description }}</p>
     <app-repo-button href="https://github.com/pattygcoding/Snake-WASM" />
   </header>
 
-  <section class="snake-game-section" aria-labelledby="snake-game-title">
-    <div class="snake-game-header">
-      <div>
-        <span class="snake-section-label">{{ t.snake.section_label }}</span>
-        <h2 id="snake-game-title">{{ t.snake.game_title }}</h2>
-      </div>
-      @if (status() !== t.snake.status.ready) {
-        <span class="snake-status" role="status">{{ status() }}</span>
+  <div class="snake-stage">
+    <aside class="side side--how" [attr.aria-label]="t.snake.how.label">
+      <p class="side-label">{{ t.snake.how.label }}</p>
+      @for (step of t.snake.how.steps; track step.no) {
+        <div class="step">
+          <span class="step__no">{{ step.no }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </div>
       }
-    </div>
+    </aside>
 
-    <div class="snake-canvas-frame">
-      <canvas #canvas id="glcanvas" tabindex="0" [attr.aria-label]="ariaLabel"></canvas>
-    </div>
+    <section class="snake-cabinet" aria-labelledby="snake-game-title">
+      <div class="snake-strip">
+        <h2 id="snake-game-title" class="sr-only">{{ t.snake.game_title }}</h2>
+        <div class="snake-strip__left">
+          <span
+            class="snake-strip__state"
+            [attr.role]="status() !== t.snake.status.ready ? 'status' : null"
+          >
+            <i aria-hidden="true"></i>
+            {{ status() !== t.snake.status.ready ? status() : 'Ready' }}
+          </span>
+          <span class="snake-strip__sep" aria-hidden="true"></span>
+          <span class="snake-strip__keys"><i aria-hidden="true"></i>Keys live</span>
+        </div>
+        <div class="snake-strip__right">
+          <span class="snake-strip__meta"><b>20 × 20</b> grid</span>
+          <span class="snake-strip__meta"><b>Rust</b> → WASM</span>
+        </div>
+      </div>
 
-    <p class="snake-hint">{{ t.snake.hint }}</p>
-    <p class="snake-hint-touch">{{ t.snake.hint_touch }}</p>
+      <div class="snake-screen">
+        <canvas #canvas id="glcanvas" tabindex="0" [attr.aria-label]="ariaLabel"></canvas>
+      </div>
 
-    <div class="snake-dpad" role="group" [attr.aria-label]="t.snake.controls.group">
-      <button
-        type="button"
-        class="snake-dpad-button snake-dpad-up"
-        [attr.aria-label]="t.snake.controls.up"
-        (click)="onButtonClick($event, 'ArrowUp')"
-        (pointerdown)="press($event, 'ArrowUp')"
-        (pointerup)="release($event, 'ArrowUp')"
-        (pointercancel)="release($event, 'ArrowUp')"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="1em"
-          height="1em"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        ><path d="M12 5l0 14" /> <path d="M18 11l-6 -6" /> <path d="M6 11l6 -6" /></svg>
-      </button>
-      <button
-        type="button"
-        class="snake-dpad-button snake-dpad-left"
-        [attr.aria-label]="t.snake.controls.left"
-        (click)="onButtonClick($event, 'ArrowLeft')"
-        (pointerdown)="press($event, 'ArrowLeft')"
-        (pointerup)="release($event, 'ArrowLeft')"
-        (pointercancel)="release($event, 'ArrowLeft')"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="1em"
-          height="1em"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        ><path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /></svg>
-      </button>
-      <button
-        type="button"
-        class="snake-dpad-button snake-dpad-right"
-        [attr.aria-label]="t.snake.controls.right"
-        (click)="onButtonClick($event, 'ArrowRight')"
-        (pointerdown)="press($event, 'ArrowRight')"
-        (pointerup)="release($event, 'ArrowRight')"
-        (pointercancel)="release($event, 'ArrowRight')"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="1em"
-          height="1em"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        ><path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /></svg>
-      </button>
-      <button
-        type="button"
-        class="snake-dpad-button snake-dpad-down"
-        [attr.aria-label]="t.snake.controls.down"
-        (click)="onButtonClick($event, 'ArrowDown')"
-        (pointerdown)="press($event, 'ArrowDown')"
-        (pointerup)="release($event, 'ArrowDown')"
-        (pointercancel)="release($event, 'ArrowDown')"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="1em"
-          height="1em"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        ><path d="M12 5l0 14" /> <path d="M18 13l-6 6" /> <path d="M6 13l6 6" /></svg>
-      </button>
-      <span class="snake-dpad-center" aria-hidden="true"></span>
-    </div>
-  </section>
+      <div class="snake-controls" aria-label="Controls">
+        <span class="snake-ctrl">
+          <span class="kbd">↑</span><span class="kbd">←</span><span class="kbd">↓</span
+          ><span class="kbd">→</span><span class="snake-ctrl__or">or</span
+          ><span class="snake-ctrl__keys">WASD</span> Move
+        </span>
+        <span class="snake-ctrl"><span class="kbd kbd--wide">Space</span> Start / restart</span>
+        <span class="snake-ctrl"><span class="kbd">P</span> Pause</span>
+      </div>
+
+      <p class="snake-hint">{{ t.snake.hint }}</p>
+      <p class="snake-hint-touch">{{ t.snake.hint_touch }}</p>
+
+      <div class="snake-dpad" role="group" [attr.aria-label]="t.snake.controls.group">
+        <button
+          type="button"
+          class="snake-dpad-button snake-dpad-up"
+          [attr.aria-label]="t.snake.controls.up"
+          (click)="onButtonClick($event, 'ArrowUp')"
+          (pointerdown)="press($event, 'ArrowUp')"
+          (pointerup)="release($event, 'ArrowUp')"
+          (pointercancel)="release($event, 'ArrowUp')"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="1em"
+            height="1em"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          ><path d="M12 5l0 14" /> <path d="M18 11l-6 -6" /> <path d="M6 11l6 -6" /></svg>
+        </button>
+        <button
+          type="button"
+          class="snake-dpad-button snake-dpad-left"
+          [attr.aria-label]="t.snake.controls.left"
+          (click)="onButtonClick($event, 'ArrowLeft')"
+          (pointerdown)="press($event, 'ArrowLeft')"
+          (pointerup)="release($event, 'ArrowLeft')"
+          (pointercancel)="release($event, 'ArrowLeft')"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="1em"
+            height="1em"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          ><path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /></svg>
+        </button>
+        <button
+          type="button"
+          class="snake-dpad-button snake-dpad-right"
+          [attr.aria-label]="t.snake.controls.right"
+          (click)="onButtonClick($event, 'ArrowRight')"
+          (pointerdown)="press($event, 'ArrowRight')"
+          (pointerup)="release($event, 'ArrowRight')"
+          (pointercancel)="release($event, 'ArrowRight')"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="1em"
+            height="1em"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          ><path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /></svg>
+        </button>
+        <button
+          type="button"
+          class="snake-dpad-button snake-dpad-down"
+          [attr.aria-label]="t.snake.controls.down"
+          (click)="onButtonClick($event, 'ArrowDown')"
+          (pointerdown)="press($event, 'ArrowDown')"
+          (pointerup)="release($event, 'ArrowDown')"
+          (pointercancel)="release($event, 'ArrowDown')"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="1em"
+            height="1em"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          ><path d="M12 5l0 14" /> <path d="M18 13l-6 6" /> <path d="M6 13l6 6" /></svg>
+        </button>
+        <span class="snake-dpad-center" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <aside class="side side--spec" [attr.aria-label]="t.snake.cab.label">
+      <p class="side-label">{{ t.snake.cab.label }}</p>
+      <dl class="spec">
+        <dt>{{ t.snake.cab.status }}</dt>
+        <dd><span class="spec-dot" aria-hidden="true"></span>{{ t.snake.cab.ready }}</dd>
+        <dt>{{ t.snake.cab.board }}</dt>
+        <dd>{{ t.snake.cab.board_value }}</dd>
+        <dt>{{ t.snake.cab.runtime }}</dt>
+        <dd>{{ t.snake.cab.runtime_value }}</dd>
+        <dt>{{ t.snake.cab.input }}</dt>
+        <dd>{{ t.snake.cab.input_value }}</dd>
+      </dl>
+      <p class="side-note">
+        <strong>{{ t.snake.cab.note_strong }}</strong> {{ t.snake.cab.note }}
+      </p>
+    </aside>
+  </div>
 </main>

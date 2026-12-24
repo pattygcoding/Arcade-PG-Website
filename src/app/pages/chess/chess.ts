@@ -284,6 +284,32 @@ export class Chess implements OnInit, OnDestroy {
   /** The engine's score in words, for the status line. */
   protected readonly evalLabel = computed(() => describeScore(this.stats()));
 
+  /** The big signed score, with the typographic minus sign. */
+  protected readonly scoreText = computed(() => this.evalLabel().replace('-', '\u2212'));
+
+  /** File letters for the board's bottom rail, in the current orientation. */
+  protected readonly fileRail = computed(() => this.squares().slice(56).map((square) => square.fileLabel));
+
+  /** Rank numbers for the board's left rail, in the current orientation. */
+  protected readonly rankRail = computed(() =>
+    this.squares()
+      .filter((_, index) => index % 8 === 0)
+      .map((square) => square.rankLabel),
+  );
+
+  /** The move counter shown beside the status: full moves plus the current side. */
+  protected readonly turnLabel = computed(() =>
+    format(this.t.chess.rail.turn, {
+      side: this.state().side === 'white' ? this.t.chess.white : this.t.chess.black,
+      n: this.moveRows().length + (this.state().side === 'white' ? 1 : 0),
+    }),
+  );
+
+  /** How many plies have been played, for the Move list header. */
+  protected readonly playedLabel = computed(() =>
+    format(this.t.chess.rail.played, { n: this.state().moves.length }),
+  );
+
   ngOnInit(): void {
     this.startWorker();
   }
