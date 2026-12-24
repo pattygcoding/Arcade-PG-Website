@@ -441,15 +441,6 @@
   color: var(--page-accent);
 }
 
-.suprememc-feature::before {
-  content: counter(suprememc-feature, decimal-leading-zero);
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  color: var(--page-muted);
-  font: 700 0.78rem / 1 'Geologica', sans-serif;
-}
-
 .suprememc-feature h3 {
   grid-column: 1 / -1;
   margin: 16px 0 8px;
