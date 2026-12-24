@@ -57,8 +57,8 @@ export class RubikNet {
   protected readonly faces = NET_LAYOUT;
   protected readonly positions = POSITIONS;
 
-  /** Is the net open? */
-  protected readonly open = signal(true);
+  /** Is the net open?  Collapsed by default so the cube stays the focus. */
+  protected readonly open = signal(false);
 
   /** Sticker colours of the displayed cube. */
   protected readonly cells = computed(() => this.cube().displayColors());

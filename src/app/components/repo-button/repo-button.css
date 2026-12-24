@@ -14,17 +14,15 @@
   color: rgb(var(--on-accent));
   background: var(--repo-accent);
   text-decoration: none;
-  box-shadow: 0 10px 30px -18px var(--repo-accent);
   transition:
-    transform 160ms ease,
-    box-shadow 160ms ease;
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
 .repo-button:hover,
 .repo-button:focus-visible {
   color: rgb(var(--on-accent));
-  transform: translateY(-2px);
-  box-shadow: 0 16px 36px -16px var(--repo-accent);
+  background: color-mix(in srgb, var(--repo-accent) 88%, #000);
 }
 
 /* Legacy repository: outlined, so it reads as the secondary choice beside the
@@ -33,7 +31,6 @@
   color: var(--repo-accent);
   background: color-mix(in srgb, var(--repo-accent) 14%, transparent);
   border-color: color-mix(in srgb, var(--repo-accent) 42%, transparent);
-  box-shadow: none;
 }
 
 .repo-button--secondary:hover,
@@ -41,7 +38,6 @@
   color: var(--repo-accent);
   background: color-mix(in srgb, var(--repo-accent) 24%, transparent);
   border-color: var(--repo-accent);
-  box-shadow: none;
 }
 
 .repo-button--secondary .repo-button__icon {

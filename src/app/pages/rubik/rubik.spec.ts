@@ -42,10 +42,15 @@ describe('Rubik', () => {
     expect(compiled.querySelectorAll('.rubik-repo-actions app-repo-button')).toHaveLength(2);
   });
 
-  it('should offer a sticker per facelet in the unfolded net', async () => {
+  it('should offer a sticker per facelet in the unfolded net once opened', async () => {
     const fixture = TestBed.createComponent(Rubik);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
+
+    // The net starts collapsed so the cube is the focus.
+    expect(compiled.querySelectorAll('app-rubik-net .sticker')).toHaveLength(0);
+    compiled.querySelector<HTMLButtonElement>('app-rubik-net .toggle')?.click();
+    await fixture.whenStable();
 
     expect(compiled.querySelectorAll('app-rubik-net .sticker')).toHaveLength(54);
     // The six centres are fixed: they are what identifies a face.
@@ -57,10 +62,10 @@ describe('Rubik', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    // Six colours plus the eraser; a solved cube has nothing unpainted, so the
-    // "still to paint" chip is not there yet, and the same six counts are.
+    // Six colours plus the eraser.  A solved cube has no miscounted colour, so
+    // the counts row is hidden until something is wrong.
     expect(compiled.querySelectorAll('app-rubik-controls .swatch')).toHaveLength(7);
-    expect(compiled.querySelectorAll('app-rubik-controls .count')).toHaveLength(6);
+    expect(compiled.querySelectorAll('app-rubik-controls .count')).toHaveLength(0);
     expect(compiled.querySelectorAll('app-rubik-controls .transport button')).toHaveLength(4);
   });
 
@@ -82,10 +87,10 @@ describe('Rubik', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    // A solved cube starts with nine of every colour, so a miscount in the
-    // counts row is proof that the sticker was painted.
-    const red = () => compiled.querySelectorAll('app-rubik-controls .count .num')[1]?.textContent;
-    expect(red()).toBe('9');
+    // Open the net, then repaint one sticker; the counts row appears once a
+    // colour is no longer nine, and flags both the overfull and short colours.
+    compiled.querySelector<HTMLButtonElement>('app-rubik-net .toggle')?.click();
+    await fixture.whenStable();
 
     compiled.querySelectorAll<HTMLButtonElement>('app-rubik-controls .swatch')[1].click();
     await fixture.whenStable();
@@ -93,7 +98,7 @@ describe('Rubik', () => {
     compiled.querySelectorAll<HTMLButtonElement>('app-rubik-net .sticker')[0].click();
     await fixture.whenStable();
 
-    expect(red()).toBe('10');
+    expect(compiled.querySelectorAll('app-rubik-controls .count .num')[1]?.textContent).toBe('10');
     expect(compiled.querySelectorAll('app-rubik-controls .count.is-bad')).toHaveLength(2);
   });
 });

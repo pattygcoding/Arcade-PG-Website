@@ -24,11 +24,7 @@
   </header>
 
   <section class="rustcraft-section" aria-labelledby="rustcraft-gallery-title">
-    <div class="rustcraft-section__head">
-      <span class="rustcraft-label">{{ t.rustcraft.gallery.label }}</span>
-      <h2 id="rustcraft-gallery-title">{{ t.rustcraft.gallery.title }}</h2>
-      <p>{{ t.rustcraft.gallery.text }}</p>
-    </div>
+    <h2 id="rustcraft-gallery-title" class="sr-only">{{ t.rustcraft.gallery.label }}</h2>
 
     <!-- A single track translates by one viewport width per slide, so adding a
          PNG and a matching entry to `shots` is all it takes to grow the set. -->
@@ -47,14 +43,16 @@
         <ul class="rustcraft-track" [style.transform]="'translateX(' + -index() * 100 + '%)'">
           @for (shot of shots; track shot.src; let i = $index) {
             <li class="rustcraft-slide" [attr.aria-hidden]="index() !== i">
-              <img
-                class="rustcraft-slide__img"
-                [src]="shot.src"
-                [attr.alt]="shot.alt"
-                [attr.loading]="i === 0 ? 'eager' : 'lazy'"
-                decoding="async"
-              />
-              <p class="rustcraft-slide__caption">{{ shot.caption }}</p>
+              <figure class="rustcraft-slide__figure">
+                <img
+                  class="rustcraft-slide__img"
+                  [src]="shot.src"
+                  [attr.alt]="shot.alt"
+                  [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+                  decoding="async"
+                />
+                <figcaption class="rustcraft-slide__caption">{{ shot.caption }}</figcaption>
+              </figure>
             </li>
           }
         </ul>
@@ -83,6 +81,21 @@
 
         <p class="rustcraft-carousel__status" aria-live="polite">{{ slideStatus() }}</p>
 
+        <ul class="rustcraft-carousel__dots">
+          @for (shot of shots; track shot.src; let i = $index) {
+            <li>
+              <button
+                type="button"
+                class="rustcraft-dot"
+                [class.is-active]="index() === i"
+                [attr.aria-label]="dotLabel(i)"
+                [attr.aria-current]="index() === i ? 'true' : null"
+                (click)="goTo(i)"
+              ></button>
+            </li>
+          }
+        </ul>
+
         <button
           type="button"
           class="rustcraft-carousel__nav"
@@ -103,21 +116,6 @@
           ><path d="M9 6l6 6l-6 6" /></svg>
         </button>
       </div>
-
-      <ul class="rustcraft-carousel__dots">
-        @for (shot of shots; track shot.src; let i = $index) {
-          <li>
-            <button
-              type="button"
-              class="rustcraft-dot"
-              [class.is-active]="index() === i"
-              [attr.aria-label]="dotLabel(i)"
-              [attr.aria-current]="index() === i ? 'true' : null"
-              (click)="goTo(i)"
-            ></button>
-          </li>
-        }
-      </ul>
     </div>
   </section>
 

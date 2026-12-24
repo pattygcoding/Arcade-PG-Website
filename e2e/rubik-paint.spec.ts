@@ -41,6 +41,12 @@ async function paintCube(page: Page, target: readonly string[]): Promise<void> {
     expect(target[face * 9 + 4], `centre of the ${FACE_ORDER[face]} face`).toBe(FACE_ORDER[face]);
   }
 
+  // The net starts collapsed so the 3D cube is the focus.
+  if ((await page.locator(NET_STICKER).count()) === 0) {
+    await page.locator('app-rubik-net .toggle').click();
+    await expect(page.locator(NET_STICKER)).toHaveCount(54);
+  }
+
   await page.getByRole('button', { name: 'Clear stickers' }).click();
   await expect(page.locator(`${NET_STICKER}.unknown`)).toHaveCount(48);
 
@@ -59,14 +65,8 @@ async function paintCube(page: Page, target: readonly string[]): Promise<void> {
   await expect(page.locator(VALIDATION)).toContainText(
     'All 54 stickers painted and the cube is solvable.',
   );
-  await expect(page.locator('app-rubik-controls .count .num')).toHaveText([
-    '9',
-    '9',
-    '9',
-    '9',
-    '9',
-    '9',
-  ]);
+  // Six nines are not worth showing; the counts row stays hidden while valid.
+  await expect(page.locator('app-rubik-controls .counts')).toHaveCount(0);
   await expect.poll(() => readNetColors(page)).toEqual(target);
 }
 
@@ -207,6 +207,10 @@ test('paints random valid cubes, solves them and keeps the 3D view clean', async
   let previous = '';
   const play = page.locator('app-rubik-controls .transport button.play');
 
+  // The net starts collapsed; open it once so the scramble can be read back.
+  await page.locator('app-rubik-net .toggle').click();
+  await expect(page.locator(NET_STICKER)).toHaveCount(54);
+
   for (let run = 0; run < RANDOM_CUBES; run++) {
     await test.step(`cube ${run + 1}: scramble and paint`, async () => {
       await page.getByRole('button', { name: 'Scramble' }).click();
@@ -276,6 +280,9 @@ test('paints random valid cubes, solves them and keeps the 3D view clean', async
 test('keeps a partly repainted corner out of the black interior', async ({ page }, testInfo) => {
   await page.goto('/rubik/');
   await expect(page.locator('.rubik-status')).toHaveText('Engine ready', { timeout: 90_000 });
+
+  await page.locator('app-rubik-net .toggle').click();
+  await expect(page.locator(NET_STICKER)).toHaveCount(54);
 
   await page.locator(SWATCH).filter({ hasText: 'Orange' }).first().click();
   await page.locator(`${NET_STICKER}[aria-label^="R face, sticker 1,"]`).click();

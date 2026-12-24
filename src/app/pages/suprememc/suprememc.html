@@ -2,30 +2,7 @@
   <header class="page-heading">
     <div class="page-eyebrow">
       <span>{{ t.suprememc.title }}</span>
-      <a [href]="links.curseforge" target="_blank" rel="noopener noreferrer">
-        <svg
-          [attr.viewBox]="icons.curseforge.viewBox"
-          width="1em"
-          height="1em"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path [attr.d]="icons.curseforge.paths[0]" />
-        </svg>
-        <span>{{ t.suprememc.curseforge.eyebrow }}</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="1em"
-          height="1em"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        ><path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /></svg>
-      </a>
+      <span class="eyebrow-tech">{{ t.suprememc.stack_badge }}</span>
     </div>
     <h1>{{ t.suprememc.title }}</h1>
     <p>{{ t.suprememc.description }}</p>
@@ -144,11 +121,13 @@
           </svg>
           <h3>{{ feature.title }}</h3>
           <p>{{ feature.text }}</p>
-          <ul class="suprememc-tags" [attr.aria-label]="t.suprememc.features.examples">
-            @for (example of feature.examples; track example) {
-              <li>{{ example }}</li>
-            }
-          </ul>
+          @if (feature.examples.length > 0) {
+            <ul class="suprememc-tags" [attr.aria-label]="t.suprememc.features.examples">
+              @for (example of feature.examples; track example) {
+                <li>{{ example }}</li>
+              }
+            </ul>
+          }
         </li>
       }
     </ul>

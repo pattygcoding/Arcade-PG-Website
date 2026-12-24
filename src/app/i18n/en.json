@@ -183,6 +183,8 @@
     "section_label": "Playground",
     "game_title": "Snake",
     "aria_label": "Snake game. Arrow keys or WASD to move, Space to start or restart, P to pause.",
+    "hint": "Click the game, then Arrow keys or WASD · Space to start · P to pause",
+    "hint_touch": "Tap Play, then use the buttons below",
     "status": {
       "loading": "Loading game...",
       "ready": "Ready to play",
@@ -208,7 +210,7 @@
       "loading": "Loading game...",
       "ready": "Ready to play"
     },
-    "hint": "Click the game to focus · A/D move · Space jump · Esc pause",
+    "hint": "Click the game to focus · W/S or A/D to move · Space to jump or select · Esc to pause",
     "controls": {
       "group": "Reclaim 4160 touch controls",
       "left": "Move left",
@@ -225,7 +227,9 @@
     "section_label": "Chemistry sandbox",
     "lab_title": "Reaction Chamber",
     "aria_label": "Alkalab sandbox. Drag to paint, right-click to erase, Space to pause, S to step, C to clear, Ctrl+Z to undo, X for the boom tool.",
-    "hint": "Drag to paint · right-click to erase · Space pause · S step · C clear · Ctrl+Z undo · X boom tool",
+    "hint": "Space pause · S step · C clear · Ctrl+Z undo · X boom",
+    "empty_canvas": "Drag to paint, or run an Experiment",
+    "filter_placeholder": "Filter materials",
     "status": {
       "loading": "Loading lab...",
       "ready": "Ready",
@@ -279,6 +283,7 @@
   "suprememc": {
     "title": "SupremeMC",
     "description": "SupremeMC is a content-packed Minecraft mod that adds new tools, armor, mobs, blocks, dimensions, and much more, maintained across Minecraft versions 1.16 through 26.2.",
+    "stack_badge": "Fabric · NeoForge",
     "image_alt": "SupremeMC mod logo",
     "github": {
       "cta": "View on GitHub",
@@ -360,10 +365,7 @@
       "magic": {
         "title": "Enchantments & Potions",
         "text": "New enchantments and brewable potions that add depth to combat, mining, and exploration.",
-        "examples": [
-          "18 Enchantments",
-          "13 Potions"
-        ]
+        "examples": []
       }
     },
     "build": {
@@ -392,7 +394,7 @@
     }
   },
   "rubik": {
-    "eyebrow": "Rubik's Cube Solver",
+    "eyebrow": "Arcade",
     "kicker": "RUST / WASM",
     "title": "Rubik's Cube Solver",
     "description": "Paint your scramble - click the stickers on the cube or in the unfolded net - then let a Herbert Kociemba style two-phase search, compiled from Rust to WebAssembly, find the moves.",
@@ -429,6 +431,7 @@
       "erase": "Right click or shift click to erase",
       "orbit": "Drag to orbit, scroll to zoom",
       "no_solution": "no solution",
+      "ready": "ready",
       "solved": "solved",
       "moves": "{{cursor}}/{{total}} moves",
       "playing": "playing {{cursor}}/{{total}}"
@@ -447,7 +450,7 @@
       "swatch": "{{name}} ({{key}})",
       "count_title": "{{color}}: {{count}} of 9 stickers",
       "unknown_title": "{{count}} stickers are not painted yet",
-      "hint_incomplete": "{{painted}} of 54 stickers painted. Click stickers on the cube or in the net; keys 1-6 pick a colour, 0 erases.",
+      "hint_incomplete": "{{painted}} of 54 stickers painted. Click stickers on the cube, or open the 2D net; keys 1-6 pick a colour, 0 erases.",
       "hint_counts": "Every colour needs exactly nine stickers, but {{detail}}.",
       "hint_complete": "All 54 stickers painted. Click any sticker to change it."
     },

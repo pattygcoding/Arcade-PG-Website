@@ -197,13 +197,20 @@ export class Alkalab implements AfterViewInit, OnDestroy {
   protected readonly speed = signal(1);
   protected readonly stats = signal<LabStats>({ fps: 0, frame: 0, particles: 0, canUndo: false });
   protected readonly log = signal<ReactionEntry[]>([]);
+  protected readonly filter = signal('');
 
-  protected readonly palette = computed(() =>
-    this.catalog().filter((entry) => entry.name !== 'Air'),
-  );
-  protected readonly selectedLabel = computed(() => {
-    const entry = this.selected();
-    return entry ? `${entry.name} - ${entry.formula}` : '';
+  protected readonly palette = computed(() => {
+    const entries = this.catalog().filter((entry) => entry.name !== 'Air');
+    const query = this.filter().trim().toLowerCase();
+    if (!query) {
+      return entries;
+    }
+    return entries.filter(
+      (entry) =>
+        entry.name.toLowerCase().includes(query) ||
+        entry.formula.toLowerCase().includes(query) ||
+        entry.desc.toLowerCase().includes(query),
+    );
   });
   protected readonly statusLabel = computed(() => STATUS_LABELS[this.status()]);
 
@@ -520,6 +527,10 @@ export class Alkalab implements AfterViewInit, OnDestroy {
 
   protected setShape(event: Event): void {
     this.shape.set((event.target as HTMLSelectElement).value as Shape);
+  }
+
+  protected setFilter(event: Event): void {
+    this.filter.set((event.target as HTMLInputElement).value);
   }
 
   protected setSpeed(event: Event): void {

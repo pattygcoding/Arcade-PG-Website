@@ -1,8 +1,5 @@
 /* Chess - the Rust/WebAssembly engine on a board.
-   The page reuses the arcade's shell (`.portfolio-shell`, `.page-heading`) and
-   reads the shared theme tokens, so light mode works without a second palette.
-   The board's own two colours are the only values defined here, and they are
-   defined once per theme. */
+   Uses the shared shell and theme tokens, so light mode needs no second palette. */
 
 :host {
   display: block;
@@ -10,13 +7,10 @@
 }
 
 .chess-page {
-  /* Dark mode keeps the board a shade of the site's navy so the mint accent stays
-     the brightest thing on the page; light mode uses the classic grey/white pair.
-     Both are tuned so the two piece colours have somewhere to sit: the squares are
-     never so pale that a white piece vanishes, and the pieces carry their own
-     outline for the cases where they are. */
-  --board-light: #b9c4d0;
-  --board-dark: #4b5a6e;
+  /* Dark mode keeps the board a shade of the site's navy; both themes are tuned
+     so the two piece colours always have somewhere to sit. */
+  --board-light: #aebccb;
+  --board-dark: #5f7188;
   --board-piece-white: #fbfdfc;
   --board-piece-black: #161b23;
   /* A coordinate is printed on the square itself, so it borrows the opposite
@@ -34,8 +28,18 @@
   --board-piece-black: #12161c;
 }
 
+.chess-page .page-heading {
+  padding-bottom: 22px;
+}
+.chess-page .page-heading h1 {
+  margin: 20px 0 14px;
+  font-size: clamp(2.75rem, 4.4vw, 3.6rem);
+}
+.chess-page .page-heading p {
+  max-width: 64ch;
+}
 .chess-section {
-  margin-top: 34px;
+  margin-top: 24px;
 }
 
 .chess-section-head {
@@ -50,25 +54,27 @@
 .chess-section-label {
   display: block;
   margin-bottom: 4px;
-  color: var(--page-accent);
+  color: var(--page-accent-text);
   font: 700 0.7rem var(--font-sans);
 }
 
 .chess-section-head h2 {
   margin: 0;
   color: var(--text-color);
+  font: 700 1.5rem/1.25 'Geologica', sans-serif;
 }
 
 .chess-status-line {
-  color: var(--page-muted);
-  font: 600 0.82rem 'Geologica', sans-serif;
+  min-width: 11rem;
+  color: var(--text-color-2);
+  font: 600 0.9rem 'Geologica', sans-serif;
   text-align: right;
 }
 
 .chess-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(19rem, 1fr);
-  gap: 18px;
+  gap: 22px;
   align-items: start;
 }
 
@@ -161,40 +167,20 @@
      above it, so a centred line box leaves a piece floating high in its square.
      The nudge drops it back onto the square's floor. */
   transform: translateY(0.04em);
-  filter: drop-shadow(0 0.015em 0.015em rgba(0, 0, 0, 0.45));
-}
-
-/* A piece is drawn in two passes.  The element's own text is the solid glyph, so
-   the piece's `color` fills its body; the hollow glyph of the same drawing is laid
-   over that body here and filled in the colour opposite the body's.  The lines the
-   hollow glyph is drawn with - a pawn's collar and base, a bishop's mitre - are
-   what the solid glyph has filled in and lost, and they are left un-stroked so
-   they stay as fine as the drawing intended. */
-.chess-piece::after,
-.chess-promotion-picker button::after {
-  content: attr(data-lines);
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
+  /* A single glyph, outlined in the opposite colour so it reads on either
+     square tone; `paint-order` keeps the stroke behind the fill. */
+  -webkit-text-stroke: 0.03em var(--piece-stroke);
+  paint-order: stroke fill;
 }
 
 .chess-piece.is-white {
   color: var(--board-piece-white);
-}
-
-.chess-piece.is-white::after {
-  color: rgba(12, 17, 24, 0.9);
+  --piece-stroke: rgba(12, 17, 24, 0.55);
 }
 
 .chess-piece.is-black {
   color: var(--board-piece-black);
-}
-
-.chess-piece.is-black::after {
-  color: rgba(250, 252, 253, 0.82);
+  --piece-stroke: rgba(250, 252, 253, 0.55);
 }
 
 .chess-target {
@@ -202,12 +188,13 @@
   width: 26%;
   height: 26%;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--bg-color) 45%, transparent);
+  background: color-mix(in srgb, var(--page-accent) 72%, transparent);
 }
 
 .chess-target.is-capture {
-  width: 88%;
-  height: 88%;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
   border-radius: 12%;
   background: transparent;
   border: 3px solid var(--board-capture);
@@ -220,7 +207,9 @@
   position: absolute;
   left: 0.25em;
   bottom: 0.12em;
-  font: 700 clamp(0.6rem, 0.17em, 1rem) var(--font-sans);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(0.62rem, 1.5cqw, 0.78rem);
   line-height: 1;
   pointer-events: none;
 }
@@ -279,24 +268,30 @@
   color: var(--board-piece-white);
 }
 
-/* The chooser shows the same pieces the board does, line art and all. */
-.chess-promotion-picker button::after {
-  color: rgba(12, 17, 24, 0.9);
-}
-
 .chess-eval {
+  position: relative;
   height: 8px;
   margin-top: 14px;
   border: 1px solid var(--page-line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg-color) 80%, transparent);
+  background: color-mix(in srgb, var(--text-color) 8%, transparent);
   overflow: hidden;
+}
+
+.chess-eval::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--page-line);
 }
 
 .chess-eval span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #dfe6ec, var(--page-accent));
+  background: var(--page-accent);
   transition: width 0.25s ease;
 }
 
@@ -316,6 +311,46 @@
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+  margin-top: 14px;
+}
+
+.chess-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--page-line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-color);
+  font: 600 0.85rem 'Geologica', sans-serif;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.chess-controls button:hover:not(:disabled) {
+  border-color: var(--page-accent);
+  background: color-mix(in srgb, var(--page-accent) 10%, transparent);
+}
+
+.chess-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chess-controls button.is-primary {
+  border-color: var(--page-accent);
+  background: var(--page-accent);
+  color: rgb(var(--on-accent));
+  font-weight: 700;
+}
+
+.chess-controls button.is-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--page-accent) 88%, #000);
+  border-color: color-mix(in srgb, var(--page-accent) 88%, #000);
 }
 
 .chess-controls label {
@@ -324,6 +359,7 @@
 }
 
 .chess-controls select {
+  min-height: 40px;
   font: 600 0.85rem 'Geologica', sans-serif;
   color: var(--text-color);
   background: var(--bg-color);
@@ -332,12 +368,29 @@
   padding: 8px 10px;
 }
 
-.chess-panel {
-  margin-top: 14px;
-  padding: 14px;
+.chess-perft-controls {
+  margin-top: 10px;
+}
+
+/* One instrument panel in the right column, hairline-separated, so the board
+   stays the only raised card. */
+.chess-sidebar {
+  overflow: hidden;
   border: 1px solid var(--page-line);
   border-radius: 14px;
   background: var(--page-surface);
+}
+
+.chess-panel {
+  margin-top: 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.chess-panel + .chess-panel {
+  border-top: 1px solid var(--page-line);
 }
 
 .chess-panel h3 {
@@ -347,26 +400,23 @@
 }
 
 .chess-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
   margin: 0;
-}
-
-.chess-stats > div {
-  min-width: 5rem;
 }
 
 .chess-stats dt {
   margin-bottom: 3px;
   color: var(--page-muted);
-  font: 700 0.66rem var(--font-sans);
+  font: 700 0.74rem var(--font-sans);
 }
 
 .chess-stats dd {
   margin: 0;
   color: var(--text-color-2);
-  font: 600 1rem var(--font-sans);
+  font: 600 0.95rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 .chess-moves {
@@ -392,6 +442,11 @@
 
 .chess-moves .is-number {
   color: var(--page-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chess-moves li:last-child span:not(.is-number):not(.is-empty):not(:empty) {
+  color: var(--page-accent-text);
 }
 
 .chess-moves .is-empty {
@@ -402,6 +457,7 @@
   width: 100%;
   border-collapse: collapse;
   font: 500 0.76rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 .chess-perft th,
@@ -409,6 +465,18 @@
   text-align: left;
   padding: 4px 6px;
   border-bottom: 1px solid var(--page-line);
+  color: var(--page-muted);
+}
+
+.chess-perft th:not(:first-child),
+.chess-perft td:not(:first-child) {
+  text-align: right;
+}
+
+.chess-perft tr.is-idle td {
+  padding: 8px 6px;
+  border-bottom: 0;
+  text-align: left;
   color: var(--page-muted);
 }
 
@@ -421,10 +489,10 @@
 }
 
 .chess-note {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   color: var(--page-muted);
-  font-size: 0.8rem;
-  line-height: 1.7;
+  font-size: 0.78rem;
+  line-height: 1.55;
 }
 
 .chess-actions {
@@ -432,7 +500,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: 28px;
+  margin-top: 18px;
 }
 
 @media (max-width: 1100px) {

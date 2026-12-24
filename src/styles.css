@@ -6,6 +6,11 @@
    of them, and the Tailwind colours resolve to these channels. */
 :root {
   color-scheme: dark;
+  /* Font tokens.  Geologica is the only UI face on the site; the mono stack is
+     reserved for real code, console output and inline code. */
+  --font-sans: 'Geologica', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Geologica', var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ink-950: 5 7 12;
   --ink-900: 10 14 21;
   --ink-850: 13 18 25;
@@ -96,7 +101,20 @@ html[data-theme='light'] .theme-icon-sun {
   display: none;
 }
 
-/* Small uppercase mono label, as on the portfolio ("PG / ENGINEERING & PRODUCT"). */
+/* Visually hidden, still read by assistive technology. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Small label, as on the portfolio ("PG / ENGINEERING & PRODUCT"). */
 .micro {
   font-family: var(--font-sans);
   font-size: 11px;
@@ -124,6 +142,10 @@ html[data-theme='light'] .theme-icon-sun {
    PageShell.css with its fonts aligned to this site. */
 .portfolio-shell {
   --page-accent: var(--accent-color);
+  /* Accent for small text and labels.  The light-theme accent is too bright on
+     a pale page, so labels use a darkened mix there while graphics keep the
+     pure accent. */
+  --page-accent-text: var(--page-accent);
   --page-line: color-mix(in srgb, var(--text-color) 18%, transparent);
   --page-muted: color-mix(in srgb, var(--text-color) 72%, var(--bg-color));
   --page-surface: color-mix(in srgb, var(--bg-color) 85%, transparent);
@@ -151,8 +173,11 @@ html[data-theme='light'] .theme-icon-sun {
   border-bottom: 1px solid var(--page-line);
   font-size: 0.78rem;
 }
+html[data-theme='light'] .portfolio-shell {
+  --page-accent-text: color-mix(in srgb, var(--page-accent) 72%, #000);
+}
 .page-eyebrow > :first-child {
-  color: var(--page-accent);
+  color: var(--page-accent-text);
   font-weight: 700;
 }
 .page-eyebrow > :last-child:not(:first-child) {
