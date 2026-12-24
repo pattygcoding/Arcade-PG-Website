@@ -41,7 +41,7 @@ MINT_EDGE = "#3d7c64"  # dimmed mint for chip borders
 MINT_DEEP = "#12291f"  # mint-tinted chip fill
 
 SANS = "Geologica, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
-MONO = "'Spline Sans Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace"
+MONO = "'Geologica', system-ui, sans-serif"
 
 WIDTH = 1200
 HERO_HEIGHT = 320

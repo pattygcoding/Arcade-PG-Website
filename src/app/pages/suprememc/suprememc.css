@@ -1,5 +1,5 @@
 /* SupremeMC page, ported from the portfolio's SupremeMC.css.  Fonts now follow
-   this site (Geologica + Spline Sans Mono); colours come from the shared token
+   this site (Geologica for all text (mono only for code)); colours come from the shared token
    aliases plus the portfolio's --page-* set. */
 
 :host {
@@ -82,8 +82,7 @@
 
 .suprememc-stats dt {
   color: var(--page-muted);
-  font: 0.72rem 'Spline Sans Mono', ui-monospace, monospace;
-  text-transform: uppercase;
+  font: 0.72rem var(--font-sans);
 }
 
 .suprememc-stats dd {
@@ -245,7 +244,7 @@
   padding: 4px 8px;
   border: 1px solid var(--page-line);
   color: var(--text-color);
-  font: 0.72rem 'Spline Sans Mono', ui-monospace, monospace;
+  font: 0.72rem var(--font-sans);
 }
 
 .suprememc-tags--stack li {

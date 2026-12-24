@@ -1,9 +1,7 @@
-/* Header navigation.  Same Spline Sans Mono micro-label voice as the brand. */
+/* Header navigation.  Same label voice as the brand; all UI text uses Geologica. */
 .nav-link {
-  font-family: 'Spline Sans Mono', ui-monospace, monospace;
+  font-family: var(--font-sans);
   font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: rgb(var(--fg-muted));
   text-decoration: none;
   transition: color 150ms ease;
@@ -18,10 +16,8 @@
    hover wash reads the foreground colour, so it lifts on navy and sinks on white. */
 .menu-link {
   display: block;
-  font-family: 'Spline Sans Mono', ui-monospace, monospace;
+  font-family: var(--font-sans);
   font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: rgb(var(--fg-muted));
   text-decoration: none;
   padding: 0.625rem 0.75rem;
