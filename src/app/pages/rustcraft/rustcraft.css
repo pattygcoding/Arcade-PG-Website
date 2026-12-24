@@ -335,16 +335,6 @@
   border-left: 1px solid var(--rc-line);
 }
 
-.rustcraft-feature::before {
-  counter-increment: rc-feature;
-  content: counter(rc-feature, decimal-leading-zero);
-  display: block;
-  margin-bottom: 32px;
-  color: var(--page-accent-text);
-  font: 700 0.72rem 'Geologica', sans-serif;
-  letter-spacing: 0.14em;
-}
-
 .rustcraft-feature h3 {
   margin: 0 0 10px;
   color: var(--text-color);
