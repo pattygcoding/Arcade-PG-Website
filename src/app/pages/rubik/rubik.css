@@ -8,41 +8,51 @@
   flex: 1 1 auto;
 }
 
+.rubik-page .page-heading h1 {
+  margin: 20px 0 14px;
+  font-size: clamp(2.5rem, 4.4vw, 3.25rem);
+}
+
+.rubik-page .page-heading {
+  padding-bottom: 22px;
+}
+
 .rubik-section-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin: 34px 0 14px;
+  margin: 18px 0 14px;
 }
 
 /* The repository buttons: the live engine, then the archived Svelte front end it
-   was ported from, in one wrapping row.  The buttons' own top margin is turned
-   off through the component's offset property, so the row owns the spacing. */
+   was ported from, in one wrapping row below the tool so they do not push the
+   game down the page. */
 .rubik-repo-actions {
   --repo-button-offset: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: 30px;
+  margin-top: 26px;
 }
 
 @media (max-width: 767px) {
   .rubik-repo-actions {
-    margin-top: 24px;
+    margin-top: 22px;
   }
 }
 
 .rubik-section-label {
   display: block;
   margin-bottom: 4px;
-  color: var(--page-accent);
+  color: var(--page-accent-text);
   font: 700 0.7rem var(--font-sans);
 }
 
 .rubik-section-head h2 {
   margin: 0;
   color: var(--text-color);
+  font: 700 1.5rem/1.25 'Geologica', sans-serif;
 }
 
 .rubik-status {
@@ -82,7 +92,7 @@ app-rubik-cube-view {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 12px;
 }
 
 .rubik-footer p {
@@ -101,7 +111,8 @@ app-rubik-cube-view {
   border-radius: 5px;
   background: rgb(var(--ink-950));
   color: rgb(var(--accent));
-  font-size: 0.68rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
 }
 
 .rubik-pipeline {

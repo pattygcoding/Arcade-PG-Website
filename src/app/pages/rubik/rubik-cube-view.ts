@@ -149,9 +149,11 @@ export class RubikCubeView implements AfterViewInit, OnDestroy {
     if (cube.playing()) {
       return format(this.t.cube.playing, { cursor: cube.cursor(), total: cube.moves().length });
     }
-    if (!cube.hasSolution()) return this.t.cube.no_solution;
     if (cube.isSolved()) return this.t.cube.solved;
-    return format(this.t.cube.moves, { cursor: cube.cursor(), total: cube.moves().length });
+    if (cube.hasSolution()) {
+      return format(this.t.cube.moves, { cursor: cube.cursor(), total: cube.moves().length });
+    }
+    return cube.isSolvable() ? this.t.cube.ready : this.t.cube.no_solution;
   });
 
   /** Label of the mobile play button floating over the cube. */

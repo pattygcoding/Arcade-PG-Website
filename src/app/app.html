@@ -3,7 +3,7 @@
        game navigation.  Phones get the menu button and a left-hand drawer instead
        of the links, so the bar is always one row with no horizontal scroller. -->
   <header
-    class="shrink-0 bg-ink-900/80 backdrop-blur border-b border-line/5 px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between gap-x-3 sm:justify-start sm:gap-x-7"
+    class="shrink-0 bg-ink-900/95 border-b border-line/5 px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between gap-x-3 sm:justify-start sm:gap-x-7"
   >
     <div class="flex items-center gap-4 sm:gap-7 min-w-0">
       <!-- Phone menu: opens the drawer below, which carries the page links. -->
@@ -152,14 +152,13 @@
     </button>
   </header>
 
-  <!-- The phone drawer.  A sibling of the header rather than a child, because the
-       header's `backdrop-blur` makes it a containing block: a fixed panel inside
-       it would size to the bar instead of the viewport.  The links are repeated
+  <!-- The phone drawer.  A sibling of the header rather than a child, so the
+       fixed panel always sizes to the viewport.  The links are repeated
        rather than reflowing the one nav so that a closed menu mounts nothing - no
        off-screen links in the tab order or the accessibility tree. -->
   @if (menuOpen()) {
     <div
-      class="sm:hidden fixed inset-0 z-40 touch-none bg-ink-950/70 backdrop-blur-sm"
+      class="sm:hidden fixed inset-0 z-40 touch-none bg-ink-950/80"
       (click)="closeMenu()"
       aria-hidden="true"
     ></div>

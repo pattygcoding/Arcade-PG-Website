@@ -79,6 +79,11 @@ export class RubikControls {
     this.counts().filter((entry) => entry.count !== 9),
   );
 
+  /** Six nines say nothing; only show the row when a count needs attention. */
+  protected readonly showCounts = computed(
+    () => this.missing() > 0 || this.wrongCounts().length > 0,
+  );
+
   /** Why the Solve button is (or is not) available. */
   protected readonly solveReason = computed(() => {
     const cube = this.cube();

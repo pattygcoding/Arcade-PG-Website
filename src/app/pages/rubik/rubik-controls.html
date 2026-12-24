@@ -18,25 +18,27 @@
       }
     </div>
 
-    <div class="counts" [attr.aria-label]="t.palette.counts_label">
-      @for (entry of counts(); track entry.letter) {
-        <span
-          class="count"
-          [class.is-bad]="entry.count !== 9"
-          [style.--swatch]="entry.css"
-          [attr.title]="countLabel(entry)"
-        >
-          <span class="dot"></span>
-          <span class="num">{{ entry.count }}</span>
-        </span>
-      }
-      @if (missing() > 0) {
-        <span class="count is-unknown" [attr.title]="unknownLabel()">
-          <span class="dot"></span>
-          <span class="num">{{ missing() }}</span>
-        </span>
-      }
-    </div>
+    @if (showCounts()) {
+      <div class="counts" [attr.aria-label]="t.palette.counts_label">
+        @for (entry of counts(); track entry.letter) {
+          <span
+            class="count"
+            [class.is-bad]="entry.count !== 9"
+            [style.--swatch]="entry.css"
+            [attr.title]="countLabel(entry)"
+          >
+            <span class="dot"></span>
+            <span class="num">{{ entry.count }}</span>
+          </span>
+        }
+        @if (missing() > 0) {
+          <span class="count is-unknown" [attr.title]="unknownLabel()">
+            <span class="dot"></span>
+            <span class="num">{{ missing() }}</span>
+          </span>
+        }
+      </div>
+    }
 
     <p class="hint">{{ paletteHint() }}</p>
   </section>
@@ -140,7 +142,7 @@
 
       <button
         type="button"
-        class="primary play"
+        class="play"
         [attr.title]="playReason()"
         [attr.aria-label]="cube().playing() ? t.playback.pause : t.playback.play"
         [disabled]="!cube().playing() && !cube().canPlay()"

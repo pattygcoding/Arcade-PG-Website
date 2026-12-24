@@ -8,23 +8,33 @@
 
 .reclaim-page {
   --reclaim-brand: var(--accent-color);
+  --reclaim-brand-text: var(--reclaim-brand);
   --reclaim-page-line: rgba(255, 255, 255, 0.14);
   --reclaim-page-muted: rgba(255, 255, 255, 0.66);
   width: min(1480px, calc(100% - 96px));
   max-width: none;
   margin: 0 auto;
-  padding: 54px 0 55px;
+  padding: 32px 0 55px;
 }
 
-[data-theme='light'] .reclaim-page {
+:host-context(html[data-theme='light']) .reclaim-page {
+  --reclaim-brand-text: color-mix(in srgb, var(--accent-color) 78%, #000);
   --reclaim-page-line: rgba(10, 10, 10, 0.15);
   --reclaim-page-muted: rgba(10, 10, 10, 0.65);
+}
+
+.reclaim-page .page-heading {
+  padding-bottom: 20px;
+}
+
+.reclaim-page .page-heading h1 {
+  margin: 20px 0 14px;
 }
 
 .reclaim-section-label {
   display: block;
   margin-bottom: 0.25rem;
-  color: var(--reclaim-brand);
+  color: var(--reclaim-brand-text);
   font-family: 'Geologica', sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
@@ -32,12 +42,12 @@
 
 .reclaim-game-section {
   width: min(920px, 100%);
-  margin: clamp(35px, 4vw, 55px) auto 0;
+  margin: clamp(18px, 2vw, 26px) auto 0;
 }
 
 .reclaim-game-header {
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 0.85rem;
@@ -49,16 +59,27 @@
 }
 
 .reclaim-status {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  color: var(--text-color);
-  font: 600 0.8rem 'Geologica', sans-serif;
+  gap: 6px;
+  color: var(--reclaim-page-muted);
+  font: 700 0.7rem 'Geologica', sans-serif;
 }
 
+.reclaim-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--reclaim-brand);
+}
+
+/* The game renders at 460 x 315; matching the frame to it removes the navy side
+   bands the old 16:9 box left around the canvas. */
 .reclaim-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 460 / 315;
   border: 1px solid var(--table-border);
   border-radius: 10px;
   overflow: hidden;
@@ -77,6 +98,13 @@
   color: var(--reclaim-page-muted);
   font: 500 0.82rem 'Geologica', sans-serif;
   text-align: center;
+}
+
+.reclaim-repo-actions {
+  --repo-button-offset: 0;
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
 }
 
 .reclaim-dpad {
@@ -101,6 +129,10 @@
     flex-direction: column;
   }
 
+  .reclaim-hint {
+    display: none;
+  }
+
   .reclaim-dpad {
     --reclaim-dpad-key-size: clamp(64px, 20vw, 80px);
     display: grid;
@@ -120,17 +152,17 @@
     display: grid;
     place-items: center;
     border: 1px solid color-mix(in srgb, var(--reclaim-brand) 55%, var(--table-border));
-    border-radius: 6px;
+    border-bottom: 4px solid color-mix(in srgb, var(--reclaim-brand) 45%, #000);
+    border-radius: 8px;
     background: color-mix(in srgb, var(--bg-color) 86%, var(--reclaim-brand));
-    box-shadow: 0 5px 0 color-mix(in srgb, var(--reclaim-brand) 30%, #000);
     color: var(--text-color);
     font-size: 1.75rem;
     -webkit-tap-highlight-color: transparent;
   }
 
   .reclaim-dpad-button:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 color-mix(in srgb, var(--reclaim-brand) 30%, #000);
+    transform: translateY(2px);
+    border-bottom-width: 2px;
     background: var(--reclaim-brand);
     color: #fff;
   }
@@ -161,8 +193,8 @@
     width: 24px;
     height: 24px;
     place-self: center;
+    border: 4px solid color-mix(in srgb, var(--reclaim-brand) 22%, transparent);
     border-radius: 50%;
     background: var(--reclaim-brand);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--reclaim-brand) 14%, transparent);
   }
 }

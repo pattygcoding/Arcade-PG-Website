@@ -15,30 +15,34 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 @media (max-width: 767px) {
   .alkalab-repo-actions {
-    margin-top: 24px;
+    margin-top: 20px;
   }
 }
 
+/* The lab is an instrument: it stays dark in both themes so the chamber reads
+   the same way against the galaxy page, and its accent is the permanent mint
+   (not the theme accent, which is too dark for text on the dark panel). */
 .alkalab-page {
   --alkalab-chrome: #17191d;
   --alkalab-panel: #101216;
   --alkalab-sunken: #05070b;
   --alkalab-muted: #9ca3af;
   --alkalab-divider: #3b4048;
-  --alkalab-accent: var(--accent-color);
+  --alkalab-accent: #8decc4;
 }
 
-[data-theme='light'] .alkalab-page {
-  --alkalab-chrome: #f3f5f7;
-  --alkalab-panel: #ffffff;
-  --alkalab-sunken: #e7ebef;
-  --alkalab-muted: #68707c;
-  --alkalab-divider: #cfd4da;
+/* Bring the chamber above the fold on this page only. */
+.alkalab-page .page-heading h1 {
+  margin: 18px 0 14px;
+  font-size: 3.25rem;
+}
+.alkalab-page .page-heading p {
+  max-width: 900px;
 }
 
 .alkalab-section-head {
@@ -52,18 +56,30 @@
 .alkalab-section-label {
   display: block;
   margin-bottom: 4px;
-  color: var(--page-accent);
+  color: var(--page-accent-text);
   font: 700 0.7rem var(--font-sans);
 }
 
 .alkalab-section-head h2 {
   margin: 0;
   color: var(--text-color);
+  font: 700 1.5rem/1.25 'Geologica', sans-serif;
 }
 
 .alkalab-status {
-  color: var(--page-muted);
-  font: 600 0.8rem 'Geologica', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--alkalab-muted);
+  font: 600 0.72rem 'Geologica', sans-serif;
+}
+
+.alkalab-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--alkalab-accent);
 }
 
 .alkalab-lab {
@@ -74,10 +90,6 @@
   border-radius: 6px;
   background: var(--alkalab-panel);
   color: #f5f7fa;
-}
-
-[data-theme='light'] .alkalab-lab {
-  color: #17191d;
 }
 
 .alkalab-hud {
@@ -94,8 +106,16 @@
 }
 
 .alkalab-hud b {
+  display: inline-block;
+  min-width: 3.5ch;
   color: var(--alkalab-accent);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.alkalab-hud .alkalab-status {
+  margin-left: auto;
 }
 
 .alkalab-layout {
@@ -114,10 +134,23 @@
 }
 
 .alkalab-canvas-frame {
+  position: relative;
   overflow: hidden;
   border: 1px solid var(--alkalab-divider);
   border-radius: 6px;
   background: var(--alkalab-sunken);
+}
+
+.alkalab-canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: var(--alkalab-muted);
+  font: 0.95rem 'Geologica', sans-serif;
+  text-align: center;
+  pointer-events: none;
 }
 
 .alkalab-canvas {
@@ -180,13 +213,20 @@
 
 .alkalab-field input[type='range'] {
   width: 7rem;
+  flex: 1 1 8rem;
+  min-width: 5rem;
   accent-color: var(--alkalab-accent);
 }
 
+/* Row two by design: the action buttons sit under a hairline instead of
+   wrapping at an arbitrary width. */
 .alkalab-buttons {
   display: flex;
+  flex-basis: 100%;
   flex-wrap: wrap;
   gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--alkalab-divider);
 }
 
 .alkalab-buttons button {
@@ -201,12 +241,24 @@
 
 .alkalab-buttons button:hover:not(:disabled) {
   border-color: var(--alkalab-accent);
+  background: color-mix(in srgb, var(--alkalab-accent) 12%, transparent);
 }
 
 .alkalab-buttons button.active {
   border-color: var(--alkalab-accent);
   background: var(--alkalab-accent);
-  color: #fff;
+  color: #05070c;
+}
+
+.alkalab-buttons button.is-primary {
+  border-color: var(--alkalab-accent);
+  background: var(--alkalab-accent);
+  color: #05070c;
+}
+
+.alkalab-buttons button.is-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--alkalab-accent) 88%, #000);
+  border-color: color-mix(in srgb, var(--alkalab-accent) 88%, #000);
 }
 
 .alkalab-buttons button:disabled {
@@ -241,10 +293,20 @@
   text-transform: uppercase;
 }
 
-.alkalab-selected {
-  margin: -4px 0 10px;
-  color: var(--alkalab-accent);
-  font: 0.72rem var(--font-sans);
+.alkalab-filter {
+  width: 100%;
+  height: 32px;
+  margin-bottom: 8px;
+  padding: 0 9px;
+  border: 1px solid var(--alkalab-divider);
+  border-radius: 3px;
+  background: var(--alkalab-chrome);
+  color: inherit;
+  font: 0.78rem var(--font-sans);
+}
+
+.alkalab-filter::placeholder {
+  color: var(--alkalab-muted);
 }
 
 .alkalab-presets {
@@ -269,7 +331,7 @@
 
 .alkalab-palette {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
   gap: 4px;
 }
 
@@ -277,6 +339,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 30px;
   padding: 5px 7px;
   border: 1px solid var(--alkalab-divider);
   border-radius: 3px;
@@ -314,6 +377,7 @@
   margin-left: auto;
   color: var(--alkalab-muted);
   font: 0.66rem var(--font-sans);
+  white-space: nowrap;
 }
 
 .alkalab-element.is-selected .alkalab-formula {
@@ -328,31 +392,51 @@
   margin: 0;
   padding: 0;
   overflow: auto;
-  font: 0.72rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 0.72rem/1.5 'Geologica', sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 .alkalab-log li {
-  color: var(--alkalab-accent);
+  color: inherit;
 }
 
 .alkalab-log li b {
-  color: var(--alkalab-muted);
-  font-weight: 400;
+  color: var(--alkalab-accent);
+  font-weight: 600;
 }
 
 .alkalab-log-empty {
   color: var(--alkalab-muted) !important;
 }
 
+/* "How it works" spans the full width under the lab, in two columns, so the
+   chamber stays the single focal column and no dead panel space is left. */
+.alkalab-notes-panel {
+  margin-top: 14px;
+}
+
 .alkalab-notes {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   margin: 0;
   padding: 0;
+  list-style: none;
   color: var(--alkalab-muted);
-  font-size: 0.76rem;
-  line-height: 1.55;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.alkalab-notes li + li {
+  margin-top: 8px;
+}
+
+@media (min-width: 900px) {
+  .alkalab-notes {
+    columns: 2;
+    column-gap: 40px;
+  }
+
+  .alkalab-notes li {
+    break-inside: avoid;
+  }
 }
 
 .alkalab-notes li {
@@ -373,7 +457,19 @@
   }
 }
 
+@media (pointer: coarse) {
+  .alkalab-buttons button,
+  .alkalab-presets button,
+  .alkalab-element {
+    min-height: 40px;
+  }
+}
+
 @media (max-width: 575.98px) {
+  .alkalab-page .page-heading h1 {
+    font-size: 2.5rem;
+  }
+
   .alkalab-section-head {
     align-items: flex-start;
     flex-direction: column;
@@ -381,6 +477,10 @@
 
   .alkalab-field input[type='range'] {
     width: 5rem;
+  }
+
+  .alkalab-hud .alkalab-status {
+    margin-left: 0;
   }
 }
 

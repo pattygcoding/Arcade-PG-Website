@@ -20,10 +20,6 @@
     </div>
     <h1>{{ t.rubik.title }}</h1>
     <p>{{ t.rubik.description }}</p>
-    <div class="rubik-repo-actions">
-      <app-repo-button [href]="repo" />
-      <app-repo-button [href]="legacyRepo" [label]="t.rubik.legacy_repo" variant="secondary" />
-    </div>
   </header>
 
   <section class="rubik-section" aria-labelledby="rubik-solver-title">
@@ -46,6 +42,11 @@
       </aside>
     </div>
   </section>
+
+  <div class="rubik-repo-actions">
+    <app-repo-button [href]="repo" />
+    <app-repo-button [href]="legacyRepo" [label]="t.rubik.legacy_repo" variant="secondary" />
+  </div>
 
   <footer class="rubik-footer">
     <p>

@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -27,7 +28,7 @@ interface MiniquadWindow extends Window {
   styleUrl: './snake.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Snake implements OnInit, OnDestroy {
+export class Snake implements OnInit, AfterViewInit, OnDestroy {
   private readonly canvasRef = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
 
   protected readonly t = strings;
@@ -38,6 +39,17 @@ export class Snake implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadRuntime();
+  }
+
+  ngAfterViewInit(): void {
+    // miniquad focuses the canvas when the module boots, which makes the browser
+    // scroll the hero out of view.  Undo that first jump; later focus is the
+    // reader's own doing.
+    this.canvasRef().nativeElement.addEventListener(
+      'focus',
+      () => window.scrollTo({ top: 0 }),
+      { once: true },
+    );
   }
 
   ngOnDestroy(): void {

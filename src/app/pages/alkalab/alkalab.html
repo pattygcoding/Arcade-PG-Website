@@ -34,7 +34,6 @@
         <span class="alkalab-section-label">{{ t.alkalab.section_label }}</span>
         <h2 id="alkalab-lab-title">{{ t.alkalab.lab_title }}</h2>
       </div>
-      <span class="alkalab-status" role="status">{{ statusLabel() }}</span>
     </div>
 
     <div class="alkalab-lab">
@@ -43,6 +42,7 @@
         <span><b>{{ speed() }}</b> {{ t.alkalab.hud.speed }}</span>
         <span><b>{{ stats().frame }}</b> {{ t.alkalab.hud.frame }}</span>
         <span><b>{{ stats().particles }}</b> {{ t.alkalab.hud.particles }}</span>
+        <span class="alkalab-status" role="status">{{ statusLabel() }}</span>
       </div>
 
       <div class="alkalab-layout">
@@ -61,6 +61,9 @@
               (pointercancel)="stopPainting()"
               (contextmenu)="handleContextMenu($event)"
             ></canvas>
+            @if (stats().particles === 0) {
+              <p class="alkalab-canvas-empty">{{ t.alkalab.empty_canvas }}</p>
+            }
           </div>
 
           <div class="alkalab-toolbar">
@@ -84,11 +87,24 @@
                 <option value="spray">{{ t.alkalab.controls.spray }}</option>
               </select>
             </div>
+            <div class="alkalab-field">
+              <label for="alkalab-speed">{{ t.alkalab.controls.speed }}</label>
+              <select id="alkalab-speed" [value]="speed()" (change)="setSpeed($event)">
+                @for (value of speedOptions; track value) {
+                  <option [value]="value">{{ value }}&times;</option>
+                }
+              </select>
+            </div>
             <div class="alkalab-buttons">
-              <button type="button" [class.active]="tool() === 'boom'" (click)="toggleBoom()">
+              <button
+                type="button"
+                [class.active]="tool() === 'boom'"
+                [attr.aria-pressed]="tool() === 'boom'"
+                (click)="toggleBoom()"
+              >
                 {{ t.alkalab.controls.boom }}
               </button>
-              <button type="button" (click)="toggleRunning()">
+              <button type="button" class="is-primary" (click)="toggleRunning()">
                 {{ running() ? t.alkalab.controls.pause : t.alkalab.controls.play }}
               </button>
               <button type="button" (click)="step()">{{ t.alkalab.controls.step }}</button>
@@ -97,14 +113,6 @@
                 {{ t.alkalab.controls.undo }}
               </button>
               <button type="button" (click)="savePng()">{{ t.alkalab.controls.save }}</button>
-            </div>
-            <div class="alkalab-field">
-              <label for="alkalab-speed">{{ t.alkalab.controls.speed }}</label>
-              <select id="alkalab-speed" [value]="speed()" (change)="setSpeed($event)">
-                @for (value of speedOptions; track value) {
-                  <option [value]="value">{{ value }}&times;</option>
-                }
-              </select>
             </div>
           </div>
 
@@ -118,14 +126,27 @@
             <h2>{{ t.alkalab.panels.experiments }}</h2>
             <div class="alkalab-presets">
               @for (preset of presets; track preset.key) {
-                <button type="button" (click)="runPreset(preset)">{{ preset.label }}</button>
+                <button
+                  type="button"
+                  [attr.aria-pressed]="false"
+                  (click)="runPreset(preset)"
+                >
+                  {{ preset.label }}
+                </button>
               }
             </div>
           </section>
 
           <section class="alkalab-panel">
             <h2>{{ t.alkalab.panels.elements }}</h2>
-            <p class="alkalab-selected">{{ selectedLabel() }}</p>
+            <input
+              class="alkalab-filter"
+              type="search"
+              [value]="filter()"
+              [attr.placeholder]="t.alkalab.filter_placeholder"
+              [attr.aria-label]="t.alkalab.filter_placeholder"
+              (input)="setFilter($event)"
+            />
             <div class="alkalab-palette">
               @for (entry of palette(); track entry.id) {
                 <button
@@ -164,17 +185,17 @@
               }
             </ul>
           </section>
-
-          <section class="alkalab-panel">
-            <h2>{{ t.alkalab.panels.notes }}</h2>
-            <ul class="alkalab-notes">
-              @for (note of notes; track $index) {
-                <li>{{ note }}</li>
-              }
-            </ul>
-          </section>
         </aside>
       </div>
     </div>
+
+    <section class="alkalab-panel alkalab-notes-panel" aria-labelledby="alkalab-notes-title">
+      <h2 id="alkalab-notes-title">{{ t.alkalab.panels.notes }}</h2>
+      <ul class="alkalab-notes">
+        @for (note of notes; track $index) {
+          <li>{{ note }}</li>
+        }
+      </ul>
+    </section>
   </section>
 </main>

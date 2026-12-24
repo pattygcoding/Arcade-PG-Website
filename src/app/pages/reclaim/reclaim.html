@@ -22,16 +22,13 @@
     <p>
       {{ t.reclaim.description }}
     </p>
-    <app-repo-button href="https://github.com/pattygcoding/Reclaim-4160" />
   </header>
 
   <section class="reclaim-game-section" aria-labelledby="reclaim-game-title">
     <div class="reclaim-game-header">
-      <div>
-        <span class="reclaim-section-label">{{ t.reclaim.section_label }}</span>
-        <h2 id="reclaim-game-title">{{ t.reclaim.game_title }}</h2>
-      </div>
+      <span class="reclaim-section-label">{{ t.reclaim.section_label }}</span>
       <span class="reclaim-status" role="status">{{ status() }}</span>
+      <h2 id="reclaim-game-title" class="sr-only">{{ t.reclaim.game_title }}</h2>
     </div>
 
     <div class="reclaim-frame">
@@ -116,4 +113,11 @@
       </button>
     </div>
   </section>
+
+  <div class="reclaim-repo-actions">
+    <app-repo-button
+      href="https://github.com/pattygcoding/Reclaim-4160"
+      variant="secondary"
+    />
+  </div>
 </main>

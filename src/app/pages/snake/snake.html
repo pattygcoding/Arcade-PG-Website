@@ -31,12 +31,17 @@
         <span class="snake-section-label">{{ t.snake.section_label }}</span>
         <h2 id="snake-game-title">{{ t.snake.game_title }}</h2>
       </div>
-      <span class="snake-status" role="status">{{ status() }}</span>
+      @if (status() !== t.snake.status.ready) {
+        <span class="snake-status" role="status">{{ status() }}</span>
+      }
     </div>
 
     <div class="snake-canvas-frame">
       <canvas #canvas id="glcanvas" tabindex="0" [attr.aria-label]="ariaLabel"></canvas>
     </div>
+
+    <p class="snake-hint">{{ t.snake.hint }}</p>
+    <p class="snake-hint-touch">{{ t.snake.hint_touch }}</p>
 
     <div class="snake-dpad" role="group" [attr.aria-label]="t.snake.controls.group">
       <button
